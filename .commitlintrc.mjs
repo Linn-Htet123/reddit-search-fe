@@ -1,4 +1,4 @@
-module.exports = {
+const config = {
    extends: ["@commitlint/config-conventional"],
    rules: {
       "type-enum": [
@@ -31,3 +31,4 @@ module.exports = {
 
 // ❌ hotfix: [auth] (Missing subject)
 // ❌ hotfix: Add login functionality (Missing [])
+export default config;
