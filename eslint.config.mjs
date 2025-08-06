@@ -31,7 +31,10 @@ const config = [
       },
       rules: {
          // Team-friendly and strict rules
-         "no-console": "warn",
+         "no-console": [
+            "error",
+            { allow: ["warn", "error"] }, // Allow `console.warn` and `console.error`
+         ],
          "no-debugger": "error",
          "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
          "prefer-const": "error",
