@@ -1,51 +1,76 @@
-import {dirname} from "path";
-import {fileURLToPath} from "url";
-import {FlatCompat} from "@eslint/eslintrc";
+import react from "eslint-plugin-react";
+import typescriptEslint from "@typescript-eslint/eslint-plugin";
+import globals from "globals";
+import tsParser from "@typescript-eslint/parser";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import js from "@eslint/js";
+import { FlatCompat } from "@eslint/eslintrc";
 
-const {default: prettierPlugin} = await import("eslint-plugin-prettier");
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
+const __dirname = path.dirname(__filename);
 const compat = new FlatCompat({
    baseDirectory: __dirname,
+   recommendedConfig: js.configs.recommended,
+   allConfig: js.configs.all,
 });
 
-const config = [
+export default [
+   {
+      ignores: ["**/node_modules/*", "**/out/*", "**/.next/*", "**/coverage", "src/app/globals.css"],
+   },
    ...compat.extends(
       "next/core-web-vitals",
-      "next/typescript",
-      "plugin:@typescript-eslint/recommended", // TypeScript rules
-      "plugin:react/recommended", // React rules
-      "plugin:prettier/recommended" // Prettier
+      "eslint:recommended",
+      "plugin:react/recommended",
+      "plugin:@typescript-eslint/recommended",
    ),
-
    {
-      files: ["**/*.{js,ts,jsx,tsx}"],
+      plugins: {
+         react,
+         "@typescript-eslint": typescriptEslint,
+      },
+
       languageOptions: {
+         globals: {
+            ...globals.browser,
+            ...globals.jest,
+            ...globals.node,
+         },
+
+         parser: tsParser,
+         ecmaVersion: 11,
+         sourceType: "module",
+
          parserOptions: {
-            project: "./tsconfig.json", // Important for strict TS linting
+            ecmaFeatures: {
+               jsx: true,
+            },
          },
       },
-      plugins: {
-         prettier: prettierPlugin,
+
+      settings: {
+         react: {
+            version: "detect",
+         },
       },
+
       rules: {
-         // Team-friendly and strict rules
-         "no-console": [
-            "error",
-            {allow: ["warn", "error"]}, // Allow `console.warn` and `console.error`
+         "react/prop-types": 0,
+         "react/react-in-jsx-scope": 0,
+         "@typescript-eslint/no-unused-vars": [
+            2,
+            {
+               argsIgnorePattern: "^_",
+            },
          ],
-         "no-debugger": "error",
-         "no-unused-vars": ["warn", {argsIgnorePattern: "^_"}],
-         "prefer-const": "error",
-         eqeqeq: ["error", "always"],
-         "prettier/prettier": "error",
-         "@typescript-eslint/no-explicit-any": "warn",
-         "@typescript-eslint/explicit-function-return-type": "warn",
-         "@typescript-eslint/no-unused-vars": ["warn", {argsIgnorePattern: "^_"}],
-         "react/react-in-jsx-scope": "off", // Not needed in React 17+
+         "@typescript-eslint/no-explicit-any": 0,
+         "no-console": [
+            2,
+            {
+               allow: ["warn", "error"],
+            },
+         ],
       },
    },
 ];
-
-export default config;
