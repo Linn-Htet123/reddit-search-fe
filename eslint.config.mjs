@@ -14,8 +14,7 @@ const compat = new FlatCompat({
    recommendedConfig: js.configs.recommended,
    allConfig: js.configs.all,
 });
-
-export default [
+const eslintRules = [
    {
       ignores: ["**/node_modules/*", "**/out/*", "**/.next/*", "**/coverage", "src/app/globals.css"],
    },
@@ -74,3 +73,4 @@ export default [
       },
    },
 ];
+export default eslintRules;
