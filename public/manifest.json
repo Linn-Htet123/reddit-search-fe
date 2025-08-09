@@ -1,10 +1,10 @@
 {
-  "name": "My Next.js App",
-  "short_name": "NextApp",
+  "name": "MayMyan",
+  "short_name": "MayMyan",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#0061DC",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -17,5 +17,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "lang": "en-US"
 }
