@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Offline — Your App Name</title>
+
+  <!-- Simple inline styles so this page always loads -->
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #0f1724;
+      --accent: #4f46e5;
+      --muted: #9aa4b2;
+      --radius: 12px;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#071022);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      box-sizing:border-box;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:28px;
+      max-width:720px;
+      width:100%;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .logo {
+      width:72px;
+      height:72px;
+      margin:0 auto 16px;
+      display:block;
+    }
+    h1{ margin:0 0 6px; font-size:20px; letter-spacing:-0.2px; }
+    p{ margin:0 0 18px; color:var(--muted); line-height:1.5; }
+    .actions {
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      font-weight:600;
+    }
+    small { display:block; margin-top:14px; color:var(--muted); }
+    .status { margin-top:10px; color:#94a3b8; font-size:13px; }
+    footer{ margin-top:18px; font-size:12px; color:rgba(255,255,255,0.35); }
+    @media (max-width:420px){
+      .card{ padding:20px; border-radius:12px; }
+      h1{ font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="card" role="article" aria-labelledby="offline-title">
+      <!-- Simple inline SVG logo (replace if you have one) -->
+      <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="48" height="48" rx="10" fill="#0f1724"/>
+        <g fill="none" stroke="#4f46e5" stroke-width="2">
+          <path d="M14 30 L24 18 L34 30" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <h1 id="offline-title">You're offline — content not available</h1>
+      <p>
+        The app can't reach the network right now. Some features may still work (cached pages),
+        but live content isn't available until you're back online.
+      </p>
+
+      <div class="actions" aria-hidden="false">
+        <button class="btn" id="retryBtn" type="button">Retry connection</button>
+        <a href="/" class="btn secondary" id="homeLink">Open homepage</a>
+      </div>
+
+      <div class="status" id="status">Network status: offline</div>
+      <small>If the problem persists, check your connection or try again later.</small>
+
+      <footer>© <span id="year"></span> Your App Name</footer>
+    </div>
+  </div>
+
+  <script>
+    // Populate year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple helper: update status and try to reload if online
+    const statusEl = document.getElementById('status');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function updateOnlineStatus() {
+      const online = navigator.onLine;
+      statusEl.textContent = 'Network status: ' + (online ? 'online' : 'offline');
+      if (online) {
+        // try a quick fetch to root — if successful, reload page to show live site
+        fetch('/', {method: 'HEAD', cache: 'no-store'}).then(r => {
+          if (r.ok) {
+            location.reload(true);
+          } else {
+            statusEl.textContent = 'Network status: online (but server not responding)';
+          }
+        }).catch(()=> {
+          statusEl.textContent = 'Network status: online (connection to server failed)';
+        });
+      }
+    }
+
+    // Listen for browser events
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    retryBtn.addEventListener('click', () => {
+      statusEl.textContent = 'Checking connection…';
+      updateOnlineStatus();
+    });
+
+    // initial status
+    updateOnlineStatus();
+  </script>
+</body>
+</html>
