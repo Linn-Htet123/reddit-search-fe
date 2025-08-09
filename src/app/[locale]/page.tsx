@@ -1,22 +1,21 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
-import { counter } from "@/stores";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function HomePage() {
    const t = useTranslations();
-   const { count, decrement, increment } = counter();
 
    return (
       <div>
          <h1 className="text-4xl font-bold">{t("description")}</h1>
          <div className="mt-4">
-            <p className="text-lg">Count: {count}</p>
-            <button onClick={increment} className={buttonVariants()}>
-               Increment
-            </button>
-            <button onClick={decrement} className={buttonVariants()}>
-               Decrement
+
+            <button
+               onClick={() => sendGAEvent("event", "buttonClicked", { value: "xyz" })}
+               className={buttonVariants()}
+            >
+               Click event
             </button>
          </div>
       </div>

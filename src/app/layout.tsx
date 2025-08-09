@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
-import ServiceWorkerRegister from "@/components/ServiceWorker";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 
 const nunitoSans = Nunito({
    variable: "--font-nunito",
@@ -12,12 +12,6 @@ const nunitoSans = Nunito({
 export const metadata: Metadata = {
    title: "MayMyan",
    description: "Offline-capable Next.js app",
-   manifest: "/manifest.json",
-   themeColor: "#000000",
-   icons: {
-      icon: "/icons/icon-192x192.png",
-      apple: "/icons/icon-512x512.png",
-   },
 };
 
 export default function RootLayout({
@@ -27,8 +21,9 @@ export default function RootLayout({
 }>) {
    return (
       <html lang="en">
+         <GoogleTagManager gtmId="GTM-5P9D9QSQ" />
          <body className={`${nunitoSans.className}  antialiased`}>
-            <ServiceWorkerRegister />
+            <GoogleAnalytics gaId="G-NRZ5F7GJLH" />
             <ReactQueryProvider>{children}</ReactQueryProvider>
          </body>
       </html>
