@@ -1,3 +1,4 @@
+import { ModeToggle } from "../DarkModeToggle";
 import LanguageSwitcher from "../LanguageSwitcher";
 
 export default function Header() {
@@ -8,7 +9,10 @@ export default function Header() {
                <div className="flex justify-between h-16">
                   <div className="flex justify-between items-center w-full">
                      <h1 className="text-2xl">MayMyan</h1>
-                     <LanguageSwitcher />
+                     <div>
+                        <LanguageSwitcher />
+                        <ModeToggle />
+                     </div>
                   </div>
                </div>
             </div>

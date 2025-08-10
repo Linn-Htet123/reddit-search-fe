@@ -4,6 +4,7 @@ import "./globals.css";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { data } from "@/meta/metadata";
+import { ThemeProvider } from "@/providers/theme-provider";
 
 const nunitoSans = Nunito({
    variable: "--font-nunito",
@@ -23,7 +24,11 @@ export default function RootLayout({
          <link rel="manifest" href="/manifest.json" />
          <body className={`${nunitoSans.className}  antialiased`}>
             <GoogleAnalytics gaId="G-NRZ5F7GJLH" />
-            <ReactQueryProvider>{children}</ReactQueryProvider>
+            <ReactQueryProvider>
+               <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+                  {children}
+               </ThemeProvider>
+            </ReactQueryProvider>
          </body>
       </html>
    );
