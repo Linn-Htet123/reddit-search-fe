@@ -1,9 +1,9 @@
-import { usePost } from "../services/teacherServices";
+import { usePost } from "../../services/teacher/teacherServices";
 
 export const useGetPost = () => {
    const { data, isLoading } = usePost();
    return {
-      data ,
+      data,
       isLoading,
    };
 };
