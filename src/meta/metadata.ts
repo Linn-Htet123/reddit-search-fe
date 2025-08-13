@@ -1,3 +1,4 @@
+import { baseUrl } from "@/config/constants";
 import { Metadata } from "next";
 
 export const keywords = {
@@ -54,16 +55,16 @@ export const data: Metadata = {
    },
    description: "This is an educational web app to post questions, comment, and interact with others.",
    keywords: [...keywords.brand, ...keywords.generalLearning, ...keywords.cta],
-   metadataBase: new URL("http://localhost:3000"),
+   metadataBase: new URL(baseUrl),
    authors: [{ name: "MayMyan Developer" }],
    openGraph: {
       title: "MayMyan",
       description: "This is an educational web app to post questions, comment, and interact with others.",
-      url: "http://localhost:3000",
+      url: baseUrl,
       siteName: "MayMyan",
       images: [
          {
-            url: "/og-image.png",
+            url: "/icons/og-image.png",
             width: 1200,
             height: 630,
             alt: "MayMyan",
@@ -78,12 +79,35 @@ export const data: Metadata = {
       description: "This is an educational web app to post questions, comment, and interact with others.",
       site: "@yourhandle",
       creator: "@yourhandle",
-      images: ["/og-image.png"],
+      images: ["/icons/og-image.png"],
+   },
+   alternates: {
+      types: {
+         "application/rss+xml": `${baseUrl}/rss.xml`,
+      },
    },
    icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon.ico",
-      apple: "/apple-touch-icon.png",
+      icon: [
+         { url: "/icons/favicon.ico", sizes: "any" },
+         { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+         { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+         { url: "/icons/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      other: [
+         {
+            rel: "icon",
+            url: "/icons/icon-192x192.png",
+            sizes: "192x192",
+            type: "image/png",
+         },
+         {
+            rel: "icon",
+            url: "/icons/icon-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+         },
+      ],
    },
    robots: {
       index: true,

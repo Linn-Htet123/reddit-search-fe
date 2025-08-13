@@ -20,10 +20,10 @@ export default function RootLayout({
 }>) {
    return (
       <html lang="en">
-         <GoogleTagManager gtmId="GTM-5P9D9QSQ" />
+         <GoogleTagManager gtmId={process.env.GOOGLE_TAG_MANAGER || ""} />
          <link rel="manifest" href="/manifest.json" />
          <body className={`${nunitoSans.className}  antialiased`}>
-            <GoogleAnalytics gaId="G-NRZ5F7GJLH" />
+            <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS || ""} />
             <ReactQueryProvider>
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                   {children}
