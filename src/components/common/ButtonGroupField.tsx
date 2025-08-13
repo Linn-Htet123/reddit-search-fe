@@ -36,7 +36,10 @@ export default function ButtonGroupField<T extends FieldValues>({
                               key={option.value}
                               type="button"
                               variant={isSelected ? "default" : "outline"}
-                              className={clsx("px-15 py-7 w-full md:text-base transition", isSelected && " ring-primary")}
+                              className={clsx(
+                                 "px-15 py-6 w-full md:text-base transition",
+                                 isSelected && " ring-primary",
+                              )}
                               onClick={() => field.onChange(option.value)}
                            >
                               {option.icon && <span className="">{option.icon}</span>}
