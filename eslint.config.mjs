@@ -63,7 +63,7 @@ const eslintRules = [
                argsIgnorePattern: "^_",
             },
          ],
-         "@typescript-eslint/no-explicit-any": 0,
+         "@typescript-eslint/no-explicit-any": "error",
          "no-console": [
             2,
             {

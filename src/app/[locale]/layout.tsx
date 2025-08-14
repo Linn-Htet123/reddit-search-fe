@@ -17,11 +17,9 @@ export default async function LocaleLayout({
    }
 
    return (
-      <>
-         <NextIntlClientProvider>
-            <Header />
-            {children}
-         </NextIntlClientProvider>
-      </>
+      <NextIntlClientProvider>
+         <Header />
+         {children}
+      </NextIntlClientProvider>
    );
 }

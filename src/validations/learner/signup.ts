@@ -1,26 +1,25 @@
+import { useTranslations } from "next-intl";
 import { z } from "zod";
 
-export const SignupValidation = z
-   .object({
-      role: z.enum(["learner", "educator"], {
-         error: "Role is required",
-      }),
-      username: z.string({ message: "Username must not be empty" }),
-      email: z
-         .string({ message: "Email must not be empty" })
-         .email({ message: "PLease enter your valid email format" }),
-      password: z
-         .string({ message: "Password must not be empty" })
-         .min(6, "Password must be at least 6 characters long")
-         .max(20, "Password must be at most 20 characters long")
-         .regex(/^(?=.*[a-z])/, "Password must contain at least one lowercase letter")
-         .regex(/^(?=.*[A-Z])/, "Password must contain at least one uppercase letter")
-         .regex(/^(?=.*\d)/, "Password must contain at least one number")
-         .regex(/^(?=.*[@$!%*?&])/, "Password must contain at least one special character"),
-      checkedAgree: z.array(z.string()).refine((value) => value.length > 0, {
-         message: " ",
-      }),
-   })
-   .required();
+export const SignupValidation = () => {
+   const t = useTranslations();
+   return z
+      .object({
+         username: z.string().min(1, t("UsernameRequired")),
+         email: z.string({ message: t("EmailRequired") }).email({ message: t("EmailInvalid") }),
+         password: z
+            .string({ message: t("PasswordRequired") })
+            .min(6, t("PasswordMinLength"))
+            .max(20, t("PasswordMaxLength"))
+            .regex(/^(?=.*[a-z])/, t("PasswordLowercase"))
+            .regex(/^(?=.*[A-Z])/, t("PasswordUppercase"))
+            .regex(/^(?=.*\d)/, t("PasswordNumber"))
+            .regex(/^(?=.*[@$!%*?&])/, t("PasswordSpecialChar")),
+         checkedAgree: z.array(z.string()).refine((value) => value.length > 0, {
+            message: " ",
+         }),
+      })
+      .required();
+};
 
-export type SignupType = z.infer<typeof SignupValidation>;
+export type SignupType = z.infer<ReturnType<typeof SignupValidation>>;
