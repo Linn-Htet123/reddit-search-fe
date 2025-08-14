@@ -4,7 +4,7 @@ import { ModeToggle } from "../DarkModeToggle";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import LearnerRegister from "@/components/auth/LearnerSignup";
+import SignupForm from "@/components/auth/SignupForm";
 import Image from "next/image";
 import Logo from "@/../public/assets/logo-white.png";
 
@@ -31,7 +31,7 @@ export default function Header() {
                            setDialogOpen(!dialogOpen);
                         }}
                      >
-                        <LearnerRegister />
+                        <SignupForm />
                      </DialogBox>
                      <LanguageSwitcher />
                      <ModeToggle />
