@@ -20,7 +20,7 @@ export default function Header() {
                   <div className="flex-row items-center space-x-4">
                      <DialogBox
                         isHideHeader
-                        className="lg:max-w-[70%] md:max-w-[90%] p-0 max-w-[88%]"
+                        className="lg:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
                         triggerLabel={
                            <Button size="sm" className="">
                               Sign up
