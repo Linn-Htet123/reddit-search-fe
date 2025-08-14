@@ -17,7 +17,7 @@ export default function SignupForm() {
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] h-full max-h-[90vh]">
          <div className="relative hidden md:block h-full">
-            <Image src={Register} alt="Register image" priority={true} fill className="absolute object-cover"/>
+            <Image src={Register} alt="Register image" priority={true} fill className="absolute object-cover" />
             <div className="absolute w-full h-full top-0 left-0 bottom-0 right-0 bg-black opacity-40"></div>
             <div className="absolute top-10 left-5">
                <Image src={Logo} width={200} height={200} loading="lazy" alt="Logo" />
@@ -30,30 +30,30 @@ export default function SignupForm() {
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </div>
-         <div className="lg:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
+         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("Signup")}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SignupDescription")}</p>
             <div>
                <div className="grid grid-cols-2 gap-2 mb-5">
                   <Button
-                     variant={role === "learner" ? "default" : "outline"}
                      onClick={() => setRole("learner")}
                      className={clsx(
-                        "px-15 py-7 w-full md:text-base transition",
-                        role === "learner" && " ring-primary",
+                        "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-[#E6F1FF] hover:text-primary ",
+                        role === "learner" &&
+                           "bg-[#E6F1FF] text-primary border-primary dark:bg-primary dark:text-black",
                      )}
                   >
-                     <GraduationCap className="mr-2" /> {t("Learner")}
+                     <GraduationCap /> {t("Learner")}
                   </Button>
                   <Button
-                     variant={role === "educator" ? "default" : "outline"}
                      onClick={() => setRole("educator")}
                      className={clsx(
-                        "px-15 py-7 w-full md:text-base transition",
-                        role === "educator" && " ring-primary",
+                        "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-[#E6F1FF] hover:text-primary",
+                        role === "educator" &&
+                           "bg-[#E6F1FF] text-primary border-primary dark:bg-primary dark:text-black",
                      )}
                   >
-                     <BookOpen className="mr-2" /> {t("Educator")}
+                     <BookOpen /> {t("Educator")}
                   </Button>
                </div>
 
