@@ -1,32 +1,26 @@
 import { Metadata } from "next";
-import { Routes } from "@/config/routes";
 import { Organization, WebSite } from "schema-dts";
-import { baseUrl } from "@/config/constants";
+import { homeMetaData } from "@/meta/metadata";
+import ENV from "@/config/constants";
 
-export const metadata: Metadata = {
-   title: "Home",
-   description: "This is an educational web app to post questions, comment, and interact with others.",
-   alternates: {
-      canonical: Routes.HOME,
-   },
-};
+export const metadata: Metadata = homeMetaData;
 
 export default function HomePage() {
    const organizationSchema: Organization = {
       "@type": "Organization",
       name: "[Maymyan]",
-      url: baseUrl,
+      url: ENV.BASE_URL,
    };
 
    const websiteSchema: WebSite = {
       "@type": "WebSite",
       name: "[MayMyan]",
-      url: baseUrl,
+      url: ENV.BASE_URL,
       potentialAction: {
          "@type": "SearchAction",
          target: {
             "@type": "EntryPoint",
-            urlTemplate: `${baseUrl}/search?q={search_term_string}`,
+            urlTemplate: `${ENV.BASE_URL}/search?q={search_term_string}`,
          },
       },
    };

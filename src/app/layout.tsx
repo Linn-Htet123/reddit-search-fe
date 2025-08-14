@@ -3,15 +3,16 @@ import { Nunito } from "next/font/google";
 import "./globals.css";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { data } from "@/meta/metadata";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { baseMetaData } from "@/meta/metadata";
+import ENV from "@/config/constants";
 
 const nunitoSans = Nunito({
    variable: "--font-nunito",
    subsets: ["latin"],
 });
 
-export const metadata: Metadata = data;
+export const metadata: Metadata = baseMetaData;
 
 export default function RootLayout({
    children,
@@ -20,10 +21,10 @@ export default function RootLayout({
 }>) {
    return (
       <html lang="en">
-         <GoogleTagManager gtmId={process.env.GOOGLE_TAG_MANAGER || ""} />
+         <GoogleTagManager gtmId={ENV.GOOGLE_TAG_MANAGER} />
          <link rel="manifest" href="/manifest.json" />
          <body className={`${nunitoSans.className}  antialiased`}>
-            <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS || ""} />
+            <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS} />
             <ReactQueryProvider>
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                   {children}

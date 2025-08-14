@@ -1,4 +1,4 @@
-import { baseUrl } from "@/config/constants";
+import ENV from "@/config/constants";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: ["/"],
             disallow: [],
         },
-        sitemap: [`${baseUrl}/sitemap.xml`],
+        sitemap: [`${ENV.BASE_URL}/sitemap.xml`],
     };
 }

@@ -1,31 +1,31 @@
-import { baseUrl } from "@/config/constants";
+import ENV from "@/config/constants";
 import { Routes } from "@/config/routes";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const staticPages = [Routes.HOME, Routes.ABOUT_US, Routes.TERMS_AND_CONDITION, Routes.PRIVACY_POLICY];
+    const staticPages = [Routes.ABOUT_US, Routes.TERMS_AND_CONDITION, Routes.PRIVACY_POLICY];
 
     const staticUrls = staticPages.map((route) => ({
-        url: `${baseUrl}${route}`,
+        url: `${ENV.BASE_URL}${route}`,
         lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
+        changeFrequency: 'daily' as const,
         alternates: {
             languages: {
-                en: `${baseUrl}/en${route}`,
-                my: `${baseUrl}/my${route}`,
+                en: `${ENV.BASE_URL}/en${route}`,
+                my: `${ENV.BASE_URL}/my${route}`,
             },
         },
         priority: 0.8,
     }));
 
     const homepageUrl = {
-        url: `${baseUrl}`,
+        url: `${ENV.BASE_URL}`,
         lastModified: new Date(),
         changeFrequency: 'daily' as const,
         alternates: {
             languages: {
-                en: `${baseUrl}/en`,
-                my: `${baseUrl}/my`,
+                en: `${ENV.BASE_URL}/en`,
+                my: `${ENV.BASE_URL}/my`,
             },
         },
         priority: 1,

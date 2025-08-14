@@ -6,5 +6,5 @@ export enum Routes {
    EDUCATOR_HOME = "/educator",
    ABOUT_US = "/about-us",
    TERMS_AND_CONDITION = "/terms-and-condition",
-   PRIVACY_POLICY = "privacy-policy"
+   PRIVACY_POLICY = "/privacy-policy",
 }
