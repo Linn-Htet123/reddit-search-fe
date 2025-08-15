@@ -10,10 +10,11 @@ import EducatorSignupForm from "../common/educator/EducatorSignupForm";
 import { useState } from "react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { ROLES, RoleType } from "@/constants";
 
 export default function SignupForm() {
    const t = useTranslations();
-   const [role, setRole] = useState("learner");
+   const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] h-full max-h-[90vh]">
          <div className="relative hidden md:block h-full">
@@ -36,28 +37,28 @@ export default function SignupForm() {
             <div>
                <div className="grid grid-cols-2 gap-2 mb-5">
                   <Button
-                     onClick={() => setRole("learner")}
+                     onClick={() => setRole(ROLES.LEARNER)}
                      className={clsx(
                         "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-[#E6F1FF] hover:text-primary ",
-                        role === "learner" &&
+                        role === ROLES.LEARNER &&
                            "bg-[#E6F1FF] text-primary border-primary dark:bg-primary dark:text-black",
                      )}
                   >
-                     <GraduationCap /> {t("Learner")}
+                     <GraduationCap /> {t(ROLES.LEARNER)}
                   </Button>
                   <Button
-                     onClick={() => setRole("educator")}
+                     onClick={() => setRole(ROLES.EDUCATOR)}
                      className={clsx(
                         "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-[#E6F1FF] hover:text-primary",
-                        role === "educator" &&
+                        role === ROLES.EDUCATOR &&
                            "bg-[#E6F1FF] text-primary border-primary dark:bg-primary dark:text-black",
                      )}
                   >
-                     <BookOpen /> {t("Educator")}
+                     <BookOpen /> {t(ROLES.EDUCATOR)}
                   </Button>
                </div>
 
-               {role === "learner" ? <LearnerSignupForm /> : <EducatorSignupForm />}
+               {role === ROLES.LEARNER ? <LearnerSignupForm /> : <EducatorSignupForm />}
 
                <p className="text-base text-gray-600 text-center mb-2">or</p>
                <Button type="button" variant="outline" className="w-full m-0">
