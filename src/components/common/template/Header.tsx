@@ -7,9 +7,11 @@ import { useState } from "react";
 import SignupForm from "@/components/auth/SignupForm";
 import Image from "next/image";
 import Logo from "@/../public/assets/logo-white.png";
+import SignInForm from "@/components/auth/SignInForm";
 
 export default function Header() {
-   const [dialogOpen, setDialogOpen] = useState(false);
+   const [signUpDialogOpen, setSignUpDialogOpen] = useState(false);
+   const [signInDialogOpen, setSignInDialogOpen] = useState(false);
 
    return (
       <header className="bg-white shadow">
@@ -20,18 +22,25 @@ export default function Header() {
                   <div className="flex-row items-center space-x-4">
                      <DialogBox
                         isHideHeader
-                        className="lg:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                        triggerLabel={
-                           <Button size="sm" className="">
-                              Sign up
-                           </Button>
-                        }
-                        isOpen={dialogOpen}
+                        className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
+                        triggerLabel={<Button size="sm">Sign up</Button>}
+                        isOpen={signUpDialogOpen}
                         onOpenChange={() => {
-                           setDialogOpen(!dialogOpen);
+                           setSignUpDialogOpen(!signUpDialogOpen);
                         }}
                      >
                         <SignupForm />
+                     </DialogBox>
+                     <DialogBox
+                        isHideHeader
+                        className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
+                        triggerLabel={<Button size="sm">Sign In</Button>}
+                        isOpen={signInDialogOpen}
+                        onOpenChange={() => {
+                           setSignInDialogOpen(!signInDialogOpen);
+                        }}
+                     >
+                        <SignInForm />
                      </DialogBox>
                      <LanguageSwitcher />
                      <ModeToggle />
