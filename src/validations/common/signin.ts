@@ -6,6 +6,7 @@ export const SignInValidation = () => {
    return z.object({
       email: z.string({ message: t("EmailRequired") }).email({ message: t("EmailInvalid") }),
       password: z.string({ message: t("PasswordRequired") }).min(6, t("PasswordMinLength")),
+      rememberMe: z.boolean().optional(),
    });
 };
 

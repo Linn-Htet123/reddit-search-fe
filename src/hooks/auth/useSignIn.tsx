@@ -8,6 +8,7 @@ export const useSignIn = () => {
       defaultValues: {
          email: "",
          password: "",
+         rememberMe:false
       },
    });
    const onSignInSubmit = () => {

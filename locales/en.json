@@ -28,5 +28,7 @@
    "PasswordNumber": "Password must contain at least one number",
    "PasswordSpecialChar": "Password must contain at least one special character",
    "GoogleSignup": "Sign up with Google",
-   "AlreadySignedUp": "Already have an account?"
+   "AlreadySignedUp": "Already have an account?",
+   "Remember Me": "Remember Me",
+   "DontHaveAccount": "Don't have an account?"
 }
