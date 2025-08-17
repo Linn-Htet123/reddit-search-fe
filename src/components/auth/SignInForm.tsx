@@ -12,7 +12,7 @@ export default function SignInForm() {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
    return (
-      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] h-full md:h-[60vh]">
+      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] h-full md:h-[70vh] lg:h-[80vh]">
          <div className="relative hidden md:block h-full">
             <Image src={Register} alt="Register image" priority={true} fill className="absolute object-cover" />
             <div className="absolute w-full h-full top-0 left-0 bottom-0 right-0 bg-black opacity-40"></div>
