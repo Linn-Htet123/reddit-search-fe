@@ -1,5 +1,9 @@
 "use client";
+import { educatorMetaData } from "@/meta/metadata";
 import { usePost } from "@/services/teacher/teacherServices";
+import { Metadata } from "next";
+
+export const metadata: Metadata = educatorMetaData;
 
 export default function Page() {
    const { data, isLoading } = usePost();

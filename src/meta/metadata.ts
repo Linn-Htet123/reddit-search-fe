@@ -1,4 +1,5 @@
-import { baseUrl } from "@/config/constants";
+import ENV from "@/config/constants";
+import { Routes } from "@/config/routes";
 import { Metadata } from "next";
 
 export const keywords = {
@@ -46,21 +47,21 @@ export const keywords = {
       "Register for MayMyan",
       "Start studying online",
    ],
-};
+} as const;
 
-export const data: Metadata = {
+export const baseMetaData: Metadata = {
    title: {
       default: "MayMyan",
       template: "%s | MayMyan Website  - Educational Platform",
    },
    description: "This is an educational web app to post questions, comment, and interact with others.",
    keywords: [...keywords.brand, ...keywords.generalLearning, ...keywords.cta],
-   metadataBase: new URL(baseUrl),
+   metadataBase: new URL(ENV.BASE_URL),
    authors: [{ name: "MayMyan Developer" }],
    openGraph: {
       title: "MayMyan",
       description: "This is an educational web app to post questions, comment, and interact with others.",
-      url: baseUrl,
+      url: ENV.BASE_URL,
       siteName: "MayMyan",
       images: [
          {
@@ -83,12 +84,12 @@ export const data: Metadata = {
    },
    alternates: {
       types: {
-         "application/rss+xml": `${baseUrl}/rss.xml`,
+         "application/rss+xml": `${ENV.BASE_URL}/rss.xml`,
       },
    },
    icons: {
       icon: [
-         { url: "/icons/favicon.ico", sizes: "any" },
+         { url: "/icons/favicon.ico", sizes: "any", type: "image/x-icon" },
          { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
          { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
          { url: "/icons/favicon-96x96.png", sizes: "96x96", type: "image/png" },
@@ -118,4 +119,49 @@ export const data: Metadata = {
       googleBot: "index, follow",
    },
    manifest: "/manifest.json",
-};
+} as const;
+
+export const homeMetaData: Metadata = {
+   title: "Home",
+   description: "This is an educational web app to post questions, comment, and interact with others.",
+   alternates: {
+      canonical: Routes.HOME,
+   },
+} as const;
+
+export const tAndCMetaData: Metadata = {
+   title: "Terms and Condition",
+   alternates: {
+      canonical: Routes.TERMS_AND_CONDITION,
+   },
+} as const;
+
+export const educatorMetaData: Metadata = {
+   title: "Educator",
+   alternates: {
+      canonical: Routes.EDUCATOR_HOME,
+   },
+} as const;
+
+export const learnerMetaData: Metadata = {
+   title: "Learner",
+   alternates: {
+      canonical: Routes.LEARNER_HOME,
+   },
+} as const;
+
+export const ppMetaData: Metadata = {
+   title: "Privacy Policy",
+   alternates: {
+      canonical: Routes.PRIVACY_POLICY,
+   },
+} as const;
+
+export const aboutMetaData: Metadata = {
+   title: "About Us | The Future of Collaborative Learning",
+   description:
+      "A community-driven Q&A platform. Ask homework questions. Get answers from your peers. Learn smarter, together. Join for free.",
+   alternates: {
+      canonical: Routes.ABOUT_US,
+   },
+} as const;
