@@ -21,9 +21,9 @@ export default function RootLayout({
 }>) {
    return (
       <html lang="en">
-         <GoogleTagManager gtmId={ENV.GOOGLE_TAG_MANAGER} />
          <link rel="manifest" href="/manifest.json" />
          <body className={`${nunitoSans.className}  antialiased`}>
+            <GoogleTagManager gtmId={ENV.GOOGLE_TAG_MANAGER} />
             <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS} />
             <ReactQueryProvider>
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
