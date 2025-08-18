@@ -69,7 +69,7 @@ export default function SignInForm() {
             <p className="text-sm text-gray-600 mt-4">
                {t("DontHaveAccount")}{" "}
                <Link href="/signup" className="text-primary font-semibold">
-                  {t("SignUp")}
+                  {t("Signup")}
                </Link>
             </p>
          </div>

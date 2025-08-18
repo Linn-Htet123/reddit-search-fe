@@ -20,16 +20,17 @@ export default function Header() {
                <div className="flex justify-between items-center w-full">
                   <Image src={Logo} priority width={200} height={200} alt="Logo" />
                   <div className="flex-row items-center space-x-4">
+                     <Button size="sm" onClick={() => setSignUpDialogOpen(!signUpDialogOpen)}>Sign up</Button>
                      <DialogBox
                         isHideHeader
                         className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                        triggerLabel={<Button size="sm">Sign up</Button>}
                         isOpen={signUpDialogOpen}
                         onOpenChange={() => {
                            setSignUpDialogOpen(!signUpDialogOpen);
                         }}
                      >
                         <SignupForm />
+                     
                      </DialogBox>
                      <DialogBox
                         isHideHeader
