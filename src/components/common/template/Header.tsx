@@ -4,10 +4,11 @@ import { ModeToggle } from "../DarkModeToggle";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import SignupForm from "@/components/auth/SignupForm";
 import Image from "next/image";
 import Logo from "@/../public/assets/logo-white.png";
-import SignInForm from "@/components/auth/SignInForm";
+// import SignInForm from "@/components/auth/SignInForm";
+import OnBoardingForm from "@/components/auth/OnBoardingForm";
+// import SignupForm from "@/components/auth/SignupForm";
 
 export default function Header() {
    const [signUpDialogOpen, setSignUpDialogOpen] = useState(false);
@@ -24,24 +25,14 @@ export default function Header() {
                      <DialogBox
                         isHideHeader
                         className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                        isOpen={signUpDialogOpen}
-                        onOpenChange={() => {
-                           setSignUpDialogOpen(!signUpDialogOpen);
-                        }}
-                     >
-                        <SignupForm />
-                     
-                     </DialogBox>
-                     <DialogBox
-                        isHideHeader
-                        className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
                         triggerLabel={<Button size="sm">Sign In</Button>}
                         isOpen={signInDialogOpen}
                         onOpenChange={() => {
                            setSignInDialogOpen(!signInDialogOpen);
                         }}
                      >
-                        <SignInForm />
+                        <OnBoardingForm />
+                        {/* <SignInForm /> */}
                      </DialogBox>
                      <LanguageSwitcher />
                      <ModeToggle />
