@@ -7,8 +7,9 @@
    "Signup": "Sign up",
    "SignIn": "Sign in",
    "SignupDescription": "Create an account to ask your questions, share your knowledge, and connect with a learning community.",
-   "Learner": "Learner",
-   "Educator": "Educator",
+   "SigninDescription": "Sign in an account to ask your questions, share your knowledge, and connect with a learning community.",
+   "learner": "Learner",
+   "educator": "Educator",
    "Username": "Username",
    "Email": "Email",
    "Password": "Password",
@@ -27,5 +28,7 @@
    "PasswordNumber": "Password must contain at least one number",
    "PasswordSpecialChar": "Password must contain at least one special character",
    "GoogleSignup": "Sign up with Google",
-   "AlreadySignedUp": "Already have an account?"
+   "AlreadySignedUp": "Already have an account?",
+   "Remember Me": "Remember Me",
+   "DontHaveAccount": "Don't have an account?"
 }
