@@ -9,16 +9,15 @@ import { useSignIn } from "@/hooks/auth/useSignIn";
 import InputField from "../common/InputField";
 import { CheckboxField } from "../common/CheckboxField";
 import Link from "next/link";
+import Mask from "../ui/mask";
 
 export default function SignInForm() {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
 
    return (
-      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] h-full md:h-[80vh]">
-         <div className="relative hidden md:block h-full">
-            <Image src={Register} alt="Register image" priority={true} fill className="absolute object-cover" />
-            <div className="absolute w-full h-full top-0 left-0 bottom-0 right-0 bg-black opacity-40"></div>
+      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90dvh] h-[90dvh]">
+         <Mask background={Register}>
             <div className="absolute top-10 left-5">
                <Image src={Logo} width={200} height={200} loading="lazy" alt="Logo" />
             </div>
@@ -29,7 +28,7 @@ export default function SignInForm() {
                </h1>
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
-         </div>
+         </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full flex flex-col justify-center">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("SignIn")}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SigninDescription")}</p>

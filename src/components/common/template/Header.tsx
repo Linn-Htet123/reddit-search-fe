@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import Image from "next/image";
 import Logo from "@/../public/assets/logo-white.png";
-// import SignInForm from "@/components/auth/SignInForm";
-import OnBoardingForm from "@/components/auth/OnBoardingForm";
+import SignInForm from "@/components/auth/SignInForm";
 // import SignupForm from "@/components/auth/SignupForm";
 
 export default function Header() {
@@ -21,7 +20,9 @@ export default function Header() {
                <div className="flex justify-between items-center w-full">
                   <Image src={Logo} priority width={200} height={200} alt="Logo" />
                   <div className="flex-row items-center space-x-4">
-                     <Button size="sm" onClick={() => setSignUpDialogOpen(!signUpDialogOpen)}>Sign up</Button>
+                     <Button size="sm" onClick={() => setSignUpDialogOpen(!signUpDialogOpen)}>
+                        Sign up
+                     </Button>
                      <DialogBox
                         isHideHeader
                         className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
@@ -31,8 +32,8 @@ export default function Header() {
                            setSignInDialogOpen(!signInDialogOpen);
                         }}
                      >
-                        <OnBoardingForm />
-                        {/* <SignInForm /> */}
+                        <SignInForm />
+                        {/* <OnBoardingForm /> */}
                      </DialogBox>
                      <LanguageSwitcher />
                      <ModeToggle />
