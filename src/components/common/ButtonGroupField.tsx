@@ -1,57 +1,52 @@
-import { Control, FieldValues, Path } from "react-hook-form";
-import { Button } from "../ui/button";
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
+import React from "react";
+
 import clsx from "clsx";
+import { Button } from "../ui/button";
 
-interface ButtonGroupFieldProps<T extends FieldValues> {
-   control: Control<T>;
-   name: Path<T>;
-   options: {
-      value: string;
-      label: string;
-      icon?: React.ReactNode;
-   }[];
-   label?: string;
+interface ButtonGroupOption {
+   value: string;
+   label: string;
+   icon?: React.ReactNode;
 }
 
-export default function ButtonGroupField<T extends FieldValues>({
-   control,
-   name,
+interface ButtonGroupFieldProps {
+   options: ButtonGroupOption[];
+   value: string;
+   onChange: (value: string) => void;
+   className?: string;
+   buttonClassName?: string;
+   activeButtonClassName?: string;
+   children?: React.ReactNode | ((selectedValue: string) => React.ReactNode);
+}
+
+const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({
    options,
-   label,
-}: ButtonGroupFieldProps<T>) {
+   value,
+   onChange,
+   className = "",
+   buttonClassName = "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-primary-muted hover:text-primary",
+   activeButtonClassName = "bg-primary-muted text-primary border-primary dark:bg-primary dark:text-black",
+
+   children,
+}) => {
    return (
-      <FormField
-         control={control}
-         name={name}
-         render={({ field }) => (
-            <FormItem>
-               {label && <FormLabel>{label}</FormLabel>}
-               <FormControl>
-                  <div className="grid grid-cols-2 gap-2">
-                     {options.map((option) => {
-                        const isSelected = field.value === option.value;
-                        return (
-                           <Button
-                              key={option.value}
-                              type="button"
-                              variant={isSelected ? "default" : "outline"}
-                              className={clsx(
-                                 "px-15 py-6 w-full md:text-base transition",
-                                 isSelected && " ring-primary",
-                              )}
-                              onClick={() => field.onChange(option.value)}
-                           >
-                              {option.icon && <span className="">{option.icon}</span>}
-                              {option.label}
-                           </Button>
-                        );
-                     })}
-                  </div>
-               </FormControl>
-               <FormMessage />
-            </FormItem>
-         )}
-      />
+      <div className={className}>
+         <div className="grid grid-flow-col gap-2 mb-5">
+            {options.map((option) => (
+               <Button
+                  key={option.value}
+                  onClick={() => onChange(option.value)}
+                  className={clsx(buttonClassName, value === option.value && activeButtonClassName)}
+               >
+                  {option.icon && <>{option.icon} </>}
+                  {option.label}
+               </Button>
+            ))}
+         </div>
+
+         {typeof children === "function" ? children(value) : children}
+      </div>
    );
-}
+};
+
+export default ButtonGroupField;
