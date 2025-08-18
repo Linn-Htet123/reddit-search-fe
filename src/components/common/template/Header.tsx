@@ -4,9 +4,10 @@ import { ModeToggle } from "../DarkModeToggle";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import SignupForm from "@/components/auth/SignupForm";
 import Image from "next/image";
 import Logo from "@/../public/assets/logo-white.png";
+import OnBoardingForm from "@/components/auth/OnBoardingForm";
+// import SignupForm from "@/components/auth/SignupForm";
 
 export default function Header() {
    const [dialogOpen, setDialogOpen] = useState(false);
@@ -31,7 +32,8 @@ export default function Header() {
                            setDialogOpen(!dialogOpen);
                         }}
                      >
-                        <SignupForm />
+                        {/* <SignupForm /> */}
+                        <OnBoardingForm />
                      </DialogBox>
                      <LanguageSwitcher />
                      <ModeToggle />
