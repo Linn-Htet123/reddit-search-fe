@@ -2,6 +2,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "../../components/common/template/Header";
+import Footer from "@/components/common/template/Footer";
 
 export default async function LocaleLayout({
    children,
@@ -20,6 +21,7 @@ export default async function LocaleLayout({
       <NextIntlClientProvider>
          <Header />
          {children}
+         <Footer />
       </NextIntlClientProvider>
    );
 }

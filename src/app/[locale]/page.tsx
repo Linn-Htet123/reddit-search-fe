@@ -31,7 +31,6 @@ export default function HomePage() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]) }}
          />
-         <h1 className="text-4xl font-bold">Hello, Welcome to Maymyan Website.</h1>
       </div>
    );
 }
