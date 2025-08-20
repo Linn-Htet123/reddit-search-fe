@@ -7,7 +7,7 @@ export function usePost() {
    });
 }
 
-export function useCreatePost() {
+export function useRegister() {
    return useWrite<{ id: number; title: string }, Error>({
       url: "/posts",
       method: "POST",

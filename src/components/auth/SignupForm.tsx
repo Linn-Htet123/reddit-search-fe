@@ -4,7 +4,6 @@ import Logo from "@/../public/assets/logo-white.png";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { Button } from "../ui/button";
 import GoogleIcon from "@/../public/assets/google-icon.svg";
-import Link from "next/link";
 import LearnerSignupForm from "../common/learner/LearnerSignupForm";
 import EducatorSignupForm from "../common/educator/EducatorSignupForm";
 import { useState } from "react";
@@ -12,12 +11,20 @@ import { useTranslations } from "next-intl";
 import { ROLES, RoleType } from "@/constants";
 import ButtonGroupField from "../common/ButtonGroupField";
 import Mask from "../ui/mask";
+import { useLearnerSignup } from "@/hooks/auth/useLearnerSignup";
+import OnBoardingForm from "./OnBoardingForm";
 
-export default function SignupForm() {
+export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
+   const {isSignupSuccess} = useLearnerSignup();
+
+   if (isSignupSuccess) {
+      return <OnBoardingForm />;
+   }
+
    return (
-      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-[90dvh]">
+      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
          <Mask background={Register}>
             <div className="absolute top-4 left-5">
                <Image src={Logo} width={200} height={200} loading="lazy" alt="Logo" />
@@ -38,12 +45,12 @@ export default function SignupForm() {
                   options={[
                      {
                         value: ROLES.LEARNER,
-                        label: t("Learner"),
+                        label: t("learner"),
                         icon: <GraduationCap />,
                      },
                      {
                         value: ROLES.EDUCATOR,
-                        label: t("Educator"),
+                        label: t("educator"),
                         icon: <BookOpen />,
                      },
                   ]}
@@ -62,9 +69,9 @@ export default function SignupForm() {
                </Button>
                <p className="text-sm text-gray-500 mt-3">
                   {t("AlreadySignedUp")}{" "}
-                  <Link href="/login" className="text-blue-600 hover:underline">
+                  <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
                      {t("SignIn")}
-                  </Link>
+                  </a>
                </p>
             </div>
          </div>
