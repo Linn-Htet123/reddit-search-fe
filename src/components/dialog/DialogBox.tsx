@@ -15,6 +15,7 @@ interface DialogBoxProps {
    title?: string;
    description?: string;
    children?: React.ReactNode;
+   component?: React.ReactNode;
    isOpen?: boolean;
    onOpenChange?: (open: boolean) => void;
    className?: string;
@@ -27,6 +28,7 @@ const DialogBox: React.FC<DialogBoxProps> = ({
    title,
    description,
    children,
+   component,
    isOpen,
    onOpenChange,
    className,
@@ -62,7 +64,7 @@ const DialogBox: React.FC<DialogBoxProps> = ({
                </div>
                {description && <DialogDescription className="text-start">{description}</DialogDescription>}
             </DialogHeader>
-            <div className="overflow-hidden">{children}</div>
+            <div className="overflow-hidden">{component ?? children}</div>
          </DialogContent>
       </Dialog>
    );

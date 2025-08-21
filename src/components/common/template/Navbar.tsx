@@ -14,14 +14,17 @@ import { useTheme } from "next-themes";
 import SignInForm from "@/components/auth/SignInForm";
 import Profile from "@/components/navbar/Profile";
 import Search from "@/components/navbar/Search";
+import EmailVerfiy from "@/components/EmailVerify";
+
+type DialogComponentType = "signup" | "signin" | "email-verify";
 
 export default function Navbar() {
-   const [signUpDialogOpen, setSignUpDialogOpen] = useState(false);
-   const [signInDialogOpen, setSignInDialogOpen] = useState(false);
+   const [dialogOpen, setDialogOpen] = useState(false);
    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-   const isUserLoggedIn = true;
+   const isUserLoggedIn = false;
    const { resolvedTheme } = useTheme();
    const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
+   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>("email-verify");
 
    useEffect(() => {
       if (resolvedTheme === "dark") {
@@ -30,6 +33,21 @@ export default function Navbar() {
          setLogo(DarkLogo);
       }
    }, [resolvedTheme]);
+
+   let componentToShow;
+   switch (dialogComponent) {
+      case "signup":
+         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent("signin")} />;
+         break;
+      case "signin":
+         componentToShow = <SignInForm onSwitchForm={() => setDialogComponent("signup")} />;
+         break;
+      case "email-verify":
+         componentToShow = <EmailVerfiy />;
+         break;
+      default:
+         componentToShow = null;
+   }
 
    return (
       <nav className="bg-background border-b sticky top-0 z-50">
@@ -67,28 +85,32 @@ export default function Navbar() {
                      </div>
                   ) : (
                      <div className="flex items-center space-x-2">
+                        <Button
+                           onClick={() => {
+                              setDialogComponent("signup");
+                              setDialogOpen(true);
+                           }}
+                        >
+                           Sign up
+                        </Button>
+                        <Button
+                           onClick={() => {
+                              setDialogComponent("signin");
+                              setDialogOpen(true);
+                           }}
+                           variant="outline"
+                        >
+                           Sign in
+                        </Button>
                         <DialogBox
                            isHideHeader
                            className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                           triggerLabel={<Button size="sm">Sign up</Button>}
-                           isOpen={signUpDialogOpen}
+                           isOpen={dialogOpen}
                            onOpenChange={() => {
-                              setSignUpDialogOpen(!signUpDialogOpen);
+                              setDialogOpen(!dialogOpen);
                            }}
-                        >
-                           <SignupForm />
-                        </DialogBox>
-                        <DialogBox
-                           isHideHeader
-                           className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                           triggerLabel={<Button size="sm">Sign In</Button>}
-                           isOpen={signInDialogOpen}
-                           onOpenChange={() => {
-                              setSignInDialogOpen(!signInDialogOpen);
-                           }}
-                        >
-                           <SignInForm />
-                        </DialogBox>
+                           component={componentToShow}
+                        />
                      </div>
                   )}
                </div>
@@ -106,33 +128,37 @@ export default function Navbar() {
          <div className={cn("md:hidden", { hidden: !isMobileMenuOpen })}>
             <div className="px-2 pt-2 pb-3 space-y-3 sm:px-3 border-t">
                {/* Mobile Search */}
-               <Search/>
+               <Search />
 
                {/* Mobile Auth Buttons */}
                {!isUserLoggedIn && (
                   <div className="flex items-center space-x-2 pt-2">
+                     <Button
+                        onClick={() => {
+                           setDialogComponent("signup");
+                           setDialogOpen(true);
+                        }}
+                     >
+                        Sign up
+                     </Button>
+                     <Button
+                        onClick={() => {
+                           setDialogComponent("signin");
+                           setDialogOpen(true);
+                        }}
+                        variant="outline"
+                     >
+                        Sign in
+                     </Button>
                      <DialogBox
                         isHideHeader
                         className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                        triggerLabel={<Button size="sm">Sign up</Button>}
-                        isOpen={signUpDialogOpen}
+                        isOpen={dialogOpen}
                         onOpenChange={() => {
-                           setSignUpDialogOpen(!signUpDialogOpen);
+                           setDialogOpen(!dialogOpen);
                         }}
-                     >
-                        <SignupForm />
-                     </DialogBox>
-                     <DialogBox
-                        isHideHeader
-                        className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                        triggerLabel={<Button size="sm">Sign In</Button>}
-                        isOpen={signInDialogOpen}
-                        onOpenChange={() => {
-                           setSignInDialogOpen(!signInDialogOpen);
-                        }}
-                     >
-                        <SignInForm />
-                     </DialogBox>
+                        component={componentToShow}
+                     />
                   </div>
                )}
             </div>
