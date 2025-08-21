@@ -56,7 +56,7 @@ export default function HomePage() {
                   <h1 className="text-7xl font-semibold tracking-tight text-balance text-primary sm:text-7xl">
                      MayMyan
                   </h1>
-                  <p className="mt-8 text-lg font-medium text-pretty text-black sm:text-xl/8">
+                  <p className="mt-8 text-lg font-medium text-pretty sm:text-xl/8">
                      This is an educational web app to post questions, comment, and interact with others.
                   </p>
                </div>
