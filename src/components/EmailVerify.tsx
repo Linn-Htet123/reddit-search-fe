@@ -14,14 +14,14 @@ export default function EmailVerfiy() {
          <h1 className="text-xl">Please verify your email</h1>
          <div className="text-center text-sm sm:text-base">
             <h1>
-               You're almost there! We sent an email to <span className="font-bold">client@gmail.com</span>
+               Youre almost there! We sent an email to <span className="font-bold">client@gmail.com</span>
             </h1>
             <h1>
-               Just click on the link in that email to complete your signup. If you don't see it, you may need to check
+               Just click on the link in that email to complete your signup. If you dont see it, you may need to check
                your spam folder.
             </h1>
          </div>
-         <h1 className="text-sm sm:text-base">Still can't find the email?</h1>
+         <h1 className="text-sm sm:text-base">Still cannot find the email?</h1>
          <Button>Resend email</Button>
          <h1 className="text-sm sm:text-base">
             Need help?{' '}
