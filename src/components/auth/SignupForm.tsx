@@ -12,7 +12,7 @@ import { ROLES, RoleType } from "@/constants";
 import ButtonGroupField from "../common/ButtonGroupField";
 import Mask from "../ui/mask";
 import { useLearnerSignup } from "@/hooks/auth/useLearnerSignup";
-import OnBoardingForm from "./OnBoardingForm";
+import EmailVerfiy from "../EmailVerify";
 
 export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }) {
    const t = useTranslations();
@@ -20,7 +20,7 @@ export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }
    const {isSignupSuccess} = useLearnerSignup();
 
    if (isSignupSuccess) {
-      return <OnBoardingForm />;
+      return <EmailVerfiy />;
    }
 
    return (

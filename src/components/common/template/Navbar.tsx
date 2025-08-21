@@ -14,8 +14,9 @@ import { useTheme } from "next-themes";
 import SignInForm from "@/components/auth/SignInForm";
 import Profile from "@/components/navbar/Profile";
 import Search from "@/components/navbar/Search";
+import EmailVerfiy from "@/components/EmailVerify";
 
-type DialogComponentType = "signup" | "signin";
+type DialogComponentType = "signup" | "signin" | "email-verify";
 
 export default function Navbar() {
    const [dialogOpen, setDialogOpen] = useState(false);
@@ -23,7 +24,7 @@ export default function Navbar() {
    const isUserLoggedIn = false;
    const { resolvedTheme } = useTheme();
    const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
-   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>("signup");
+   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>("email-verify");
 
    useEffect(() => {
       if (resolvedTheme === "dark") {
@@ -40,6 +41,9 @@ export default function Navbar() {
          break;
       case "signin":
          componentToShow = <SignInForm onSwitchForm={() => setDialogComponent("signup")} />;
+         break;
+      case "email-verify":
+         componentToShow = <EmailVerfiy />;
          break;
       default:
          componentToShow = null;
