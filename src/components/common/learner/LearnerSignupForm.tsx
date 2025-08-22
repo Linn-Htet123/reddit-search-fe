@@ -10,6 +10,8 @@ export default function LearnerSignupForm() {
 
    const options = [{ value: "checkedAgree", label: t("I agree to all Terms and Conditions") }];
    const { signupForm: form, onSignupSubmit: onSubmit } = useLearnerSignup();
+
+   
    return (
       <Form {...form}>
          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">

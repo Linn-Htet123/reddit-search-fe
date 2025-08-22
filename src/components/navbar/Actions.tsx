@@ -1,21 +1,43 @@
-import React from "react";
-import { Button } from "../ui/button";
-import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from "lucide-react";
-import Profile from "./Profile";
-import SwitchWithThemeAnimation from "../ui/switch-07";
-import DialogBox from "../dialog/DialogBox";
-import SignInForm from "../auth/SignInForm";
+'use client';
+
+import React, { useState } from 'react';
+import { Button } from '../ui/button';
+import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from 'lucide-react';
+import Profile from './Profile';
+import SwitchWithThemeAnimation from '../ui/switch-07';
+import DialogBox from '../dialog/DialogBox';
+import EmailVerfiy from '@/components/EmailVerify';
+import SignupForm from '@/components/auth/SignupForm';
+import SignInForm from '@/components/auth/SignInForm';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
    setMobileSearchOpen: (open: boolean) => void;
-   signInDialogOpen: boolean;
-   setSignInDialogOpen: (open: boolean) => void;
 };
 
-const Actions = ({ isUserLoggedIn, setMobileSearchOpen, signInDialogOpen, setSignInDialogOpen }: ActionsProps) => {
+type DialogComponentType = 'signup' | 'signin' | 'email-verify';
+
+const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
+   const [dialogOpen, setDialogOpen] = useState(false);
+   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>('email-verify');
+
+   let componentToShow;
+   switch (dialogComponent) {
+      case 'signup':
+         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
+         break;
+      case 'signin':
+         componentToShow = <SignInForm onSwitchForm={() => setDialogComponent('signup')} />;
+         break;
+      case 'email-verify':
+         componentToShow = <EmailVerfiy />;
+         break;
+      default:
+         componentToShow = null;
+   }
+
    return (
-      <div>
+      <>
          <Button
             variant="ghost"
             size="icon"
@@ -41,28 +63,29 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen, signInDialogOpen, setSig
          ) : (
             <>
                <SwitchWithThemeAnimation />
+               <Button
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full p-4 md:p-5 font-semibold text-primary border-primary"
+                  onClick={() => {
+                     setDialogComponent('signin');
+                     setDialogOpen(true);
+                  }}
+               >
+                  Log In
+               </Button>
                <DialogBox
                   isHideHeader
                   className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
-                  triggerLabel={
-                     <Button
-                        size="sm"
-                        variant="outline"
-                        className="rounded-full p-4 md:p-5 font-semibold text-primary border-primary"
-                     >
-                        Log In
-                     </Button>
-                  }
-                  isOpen={signInDialogOpen}
+                  isOpen={dialogOpen}
                   onOpenChange={() => {
-                     setSignInDialogOpen(!signInDialogOpen);
+                     setDialogOpen(!dialogOpen);
                   }}
-               >
-                  <SignInForm />
-               </DialogBox>
+                  component={componentToShow}
+               />
             </>
          )}
-      </div>
+      </>
    );
 };
 

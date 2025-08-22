@@ -1,27 +1,26 @@
-"use client";
+'use client';
 
-import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import DarkLogo from "@/../public/assets/black_brand_with_icon.png";
-import LightLogo from "@/../public/assets/white_brand_with_icon.png";
-import favicon from "@/../public/icons/favicon.ico";
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
-import Search from "@/components/navbar/Search";
-import MobileSearch from "@/components/navbar/MobileSearch";
-import Actions from "@/components/navbar/Actions";
+import Image, { StaticImageData } from 'next/image';
+import Link from 'next/link';
+import { Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import DarkLogo from '@/../public/assets/black_brand_with_icon.png';
+import LightLogo from '@/../public/assets/white_brand_with_icon.png';
+import favicon from '@/../public/icons/favicon.ico';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
+import Search from '@/components/navbar/Search';
+import MobileSearch from '@/components/navbar/MobileSearch';
+import Actions from '@/components/navbar/Actions';
 
 export default function Navbar() {
-   const [signInDialogOpen, setSignInDialogOpen] = useState(false);
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-   const isUserLoggedIn = true;
+   const isUserLoggedIn = false;
    const { resolvedTheme } = useTheme();
    const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
 
    useEffect(() => {
-      if (resolvedTheme === "dark") {
+      if (resolvedTheme === 'dark') {
          setLogo(LightLogo);
       } else {
          setLogo(DarkLogo);
@@ -57,12 +56,7 @@ export default function Navbar() {
 
                {/* Desktop Icons & Auth - Hidden on mobile */}
                <div className="flex items-center gap-1 md:gap-3">
-                  <Actions
-                     isUserLoggedIn={isUserLoggedIn}
-                     setMobileSearchOpen={setMobileSearchOpen}
-                     signInDialogOpen={signInDialogOpen}
-                     setSignInDialogOpen={setSignInDialogOpen}
-                  />
+                  <Actions isUserLoggedIn={isUserLoggedIn} setMobileSearchOpen={setMobileSearchOpen} />
                </div>
             </div>
          </div>
