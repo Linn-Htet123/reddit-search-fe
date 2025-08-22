@@ -1,8 +1,10 @@
 import { SignupType, SignupValidation } from "@/validations/learner/signup";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 
 export const useLearnerSignup = () => {
+   const [isSignupSuccess] = useState(true);
    const signupForm = useForm<SignupType>({
       resolver: zodResolver(SignupValidation()),
       defaultValues: {
@@ -12,9 +14,10 @@ export const useLearnerSignup = () => {
          checkedAgree: [],
       },
    });
+
    const onSignupSubmit = () => {
-      // console.log("Signup Data:", data);
+      // console.log(data)
    };
 
-   return { signupForm, onSignupSubmit };
+   return { signupForm, onSignupSubmit, isSignupSuccess };
 };

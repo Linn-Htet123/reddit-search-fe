@@ -11,12 +11,12 @@ import { CheckboxField } from "../common/CheckboxField";
 import Link from "next/link";
 import Mask from "../ui/mask";
 
-export default function SignInForm() {
+export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
 
    return (
-      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90dvh] h-[90dvh]">
+      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
          <Mask background={Register}>
             <div className="absolute top-10 left-5">
                <Image src={Logo} width={200} height={200} loading="lazy" alt="Logo" />
@@ -29,7 +29,7 @@ export default function SignInForm() {
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full flex flex-col justify-center">
+         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("SignIn")}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SigninDescription")}</p>
             <Form {...form}>
@@ -67,9 +67,9 @@ export default function SignInForm() {
             </Button>
             <p className="text-sm text-gray-600 mt-4">
                {t("DontHaveAccount")}{" "}
-               <Link href="/signup" className="text-primary font-semibold">
+               <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
                   {t("Signup")}
-               </Link>
+               </a>
             </p>
          </div>
       </div>
