@@ -15,7 +15,7 @@ import Actions from '@/components/navbar/Actions';
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const isUserLoggedIn = false;
-   const logo = logoStore((state) => state.logo);
+   const {logo} = logoStore();
 
 
    return (
