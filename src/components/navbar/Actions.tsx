@@ -9,6 +9,8 @@ import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/common/EmailVerify';
 import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
+import LanguageSwitcher from '../common/LanguageSwitcher';
+import { useTranslations } from 'next-intl';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -20,6 +22,7 @@ type DialogComponentType = 'signup' | 'signin' | 'email-verify';
 const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
    const [dialogOpen, setDialogOpen] = useState(false);
    const [dialogComponent, setDialogComponent] = useState<DialogComponentType>('email-verify');
+   const t = useTranslations();
 
    let componentToShow;
    switch (dialogComponent) {
@@ -56,7 +59,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                </Button>
                <Button variant="outline" className=" md:rounded-full md:px-10 md:py-5">
                   <LucideMessageSquarePlus className="h-7 w-7" />
-                  <span className="hidden md:block">Ask Question</span>
+                  <span className="hidden md:block">{t("AskQuestion")}</span>
                </Button>
                <Profile />
             </>
@@ -72,7 +75,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  Log In
+                  {t("SignIn")}
                </Button>
                <DialogBox
                   isHideHeader
@@ -85,6 +88,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                />
             </>
          )}
+         <LanguageSwitcher />
       </>
    );
 };
