@@ -7,8 +7,9 @@ import Profile from './Profile';
 import SwitchWithThemeAnimation from '../ui/switch-07';
 import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/EmailVerify';
-import SignupForm from '@/components/auth/SignupForm';
+// import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
+import OnBoardingForm from '../onboard/OnBoardingForm';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -24,7 +25,8 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
    let componentToShow;
    switch (dialogComponent) {
       case 'signup':
-         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
+         // componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
+         componentToShow = <OnBoardingForm />;
          break;
       case 'signin':
          componentToShow = <SignInForm onSwitchForm={() => setDialogComponent('signup')} />;

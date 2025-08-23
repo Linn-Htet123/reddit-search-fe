@@ -2,5 +2,18 @@
     "let-get-started": "Let's get started",
     "on-boarding-description": "Help us personalize your learning experience by sharing a few basics about yourself.",
     "male": "Male",
-    "female": "Female"
+    "female": "Female",
+    "gender": "Gender",
+    "age": "Age",
+    "validation": {
+        "age": {
+            "min": "Must be at least {min} years old",
+            "max": "Cannot be older than {max} years",
+            "integer": "Age must be a whole number"
+        },
+        "education": {
+            "required": "Education level is required",
+            "valid": "Please select a valid education level"
+        }
+    }
 }

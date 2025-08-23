@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { Control, FieldValues, Path } from "react-hook-form";
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
-import { Input } from "../ui/input";
+import { useState } from 'react';
+import { Control, FieldValues, Path } from 'react-hook-form';
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '../../ui/form';
+import { Input } from '../../ui/input';
 
 // You can use any icon library. Here is an example with Lucide icons:
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from 'lucide-react';
 
 interface InputFieldProps<T extends FieldValues> {
    control: Control<T>;
@@ -20,9 +20,9 @@ export default function InputField<T extends FieldValues>({
    label,
    placeholder,
    type,
-}: InputFieldProps<T>) {
+}: Readonly<InputFieldProps<T>>) {
    const [showPassword, setShowPassword] = useState(false);
-   const isPassword = type === "password";
+   const isPassword = type === 'password';
 
    return (
       <FormField
@@ -34,7 +34,7 @@ export default function InputField<T extends FieldValues>({
                <FormControl>
                   <div className="relative">
                      <Input
-                        type={isPassword ? (showPassword ? "text" : "password") : type}
+                        type={isPassword ? (showPassword ? 'text' : 'password') : type}
                         placeholder={placeholder}
                         className="text-sm sm:text-base pr-10"
                         {...field}
