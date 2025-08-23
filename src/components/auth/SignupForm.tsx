@@ -1,23 +1,23 @@
-import Register from "@/../public/assets/register-image.png";
-import Image from "next/image";
-import Logo from "@/../public/assets/logo-white.png";
-import { BookOpen, GraduationCap } from "lucide-react";
-import { Button } from "../ui/button";
-import GoogleIcon from "@/../public/assets/google-icon.svg";
-import LearnerSignupForm from "../common/learner/LearnerSignupForm";
-import EducatorSignupForm from "../common/educator/EducatorSignupForm";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { ROLES, RoleType } from "@/constants";
-import ButtonGroupField from "../common/ButtonGroupField";
-import Mask from "../ui/mask";
-import { useLearnerSignup } from "@/hooks/auth/useLearnerSignup";
-import EmailVerfiy from "../EmailVerify";
+import Register from '@/../public/assets/register-image.png';
+import Image from 'next/image';
+import Logo from '@/../public/assets/logo-white.png';
+import { BookOpen, GraduationCap } from 'lucide-react';
+import { Button } from '../ui/button';
+import GoogleIcon from '@/../public/assets/google-icon.svg';
+import LearnerSignupForm from '../common/learner/LearnerSignupForm';
+import EducatorSignupForm from '../common/educator/EducatorSignupForm';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { ROLES, RoleType } from '@/constants';
+import ButtonGroupField from '../common/ButtonGroupField';
+import Mask from '../ui/mask';
+import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
+import EmailVerfiy from '../common/EmailVerify';
 
-export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }) {
+export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
-   const {isSignupSuccess} = useLearnerSignup();
+   const { isSignupSuccess } = useLearnerSignup();
 
    if (isSignupSuccess) {
       return <EmailVerfiy />;
@@ -31,26 +31,26 @@ export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }
             </div>
             <div className="absolute bottom-10 right-5 space-y-2 text-right">
                <h1 className="font-bold text-white text-4xl leading-tight italic">
-                  {t("Ask")}
-                  <br /> {t("Learn")} <br />& {t("Grow")}
+                  {t('Ask')}
+                  <br /> {t('Learn')} <br />& {t('Grow')}
                </h1>
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
-            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("Signup")}</h1>
-            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SignupDescription")}</p>
+            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('Signup')}</h1>
+            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('SignupDescription')}</p>
             <div>
                <ButtonGroupField
                   options={[
                      {
                         value: ROLES.LEARNER,
-                        label: t("learner"),
+                        label: t('learner'),
                         icon: <GraduationCap />,
                      },
                      {
                         value: ROLES.EDUCATOR,
-                        label: t("educator"),
+                        label: t('educator'),
                         icon: <BookOpen />,
                      },
                   ]}
@@ -62,15 +62,15 @@ export default function SignupForm({onSwitchForm}: { onSwitchForm?: () => void }
 
                <p className="text-base text-gray-600 text-center mb-2">or</p>
                <Button type="button" variant="outline" className="w-full m-0">
-                  {t("GoogleSignup")}
+                  {t('GoogleSignup')}
                   <span>
                      <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
                   </span>
                </Button>
                <p className="text-sm text-gray-500 mt-3">
-                  {t("AlreadySignedUp")}{" "}
+                  {t('AlreadySignedUp')}{' '}
                   <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
-                     {t("SignIn")}
+                     {t('SignIn')}
                   </a>
                </p>
             </div>

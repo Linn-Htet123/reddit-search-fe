@@ -1,48 +1,37 @@
-"use client";
+'use client';
 
-import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
-import { Bell, Menu, MessageCircle, Plus, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import DarkLogo from "@/../public/assets/logo-black.png";
-import LightLogo from "@/../public/assets/logo-white.png";
-import SignupForm from "@/components/auth/SignupForm";
-import DialogBox from "@/components/dialog/DialogBox";
-import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
-import SignInForm from "@/components/auth/SignInForm";
-import Profile from "@/components/navbar/Profile";
-import Search from "@/components/navbar/Search";
-import EmailVerfiy from "@/components/EmailVerify";
+import Image from 'next/image';
+import Link from 'next/link';
+import { Bell, Menu, MessageCircle, Plus, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import SignupForm from '@/components/auth/SignupForm';
+import DialogBox from '@/components/dialog/DialogBox';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import SignInForm from '@/components/auth/SignInForm';
+import Profile from '@/components/navbar/Profile';
+import Search from '@/components/navbar/Search';
+import EmailVerfiy from '@/components/common/EmailVerify';
+import { logoStore } from '@/stores/logo.store';
 
-type DialogComponentType = "signup" | "signin" | "email-verify";
+type DialogComponentType = 'signup' | 'signin' | 'email-verify';
 
 export default function Navbar() {
    const [dialogOpen, setDialogOpen] = useState(false);
    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
    const isUserLoggedIn = false;
-   const { resolvedTheme } = useTheme();
-   const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
-   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>("email-verify");
-
-   useEffect(() => {
-      if (resolvedTheme === "dark") {
-         setLogo(LightLogo);
-      } else {
-         setLogo(DarkLogo);
-      }
-   }, [resolvedTheme]);
+   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>('email-verify');
+   const logo = logoStore((state) => state.logo);
 
    let componentToShow;
    switch (dialogComponent) {
-      case "signup":
-         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent("signin")} />;
+      case 'signup':
+         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
          break;
-      case "signin":
-         componentToShow = <SignInForm onSwitchForm={() => setDialogComponent("signup")} />;
+      case 'signin':
+         componentToShow = <SignInForm onSwitchForm={() => setDialogComponent('signup')} />;
          break;
-      case "email-verify":
+      case 'email-verify':
          componentToShow = <EmailVerfiy />;
          break;
       default:
@@ -87,7 +76,7 @@ export default function Navbar() {
                      <div className="flex items-center space-x-2">
                         <Button
                            onClick={() => {
-                              setDialogComponent("signup");
+                              setDialogComponent('signup');
                               setDialogOpen(true);
                            }}
                         >
@@ -95,7 +84,7 @@ export default function Navbar() {
                         </Button>
                         <Button
                            onClick={() => {
-                              setDialogComponent("signin");
+                              setDialogComponent('signin');
                               setDialogOpen(true);
                            }}
                            variant="outline"
@@ -125,7 +114,7 @@ export default function Navbar() {
          </div>
 
          {/* --- Mobile Menu --- Conditionally rendered */}
-         <div className={cn("md:hidden", { hidden: !isMobileMenuOpen })}>
+         <div className={cn('md:hidden', { hidden: !isMobileMenuOpen })}>
             <div className="px-2 pt-2 pb-3 space-y-3 sm:px-3 border-t">
                {/* Mobile Search */}
                <Search />
@@ -135,7 +124,7 @@ export default function Navbar() {
                   <div className="flex items-center space-x-2 pt-2">
                      <Button
                         onClick={() => {
-                           setDialogComponent("signup");
+                           setDialogComponent('signup');
                            setDialogOpen(true);
                         }}
                      >
@@ -143,7 +132,7 @@ export default function Navbar() {
                      </Button>
                      <Button
                         onClick={() => {
-                           setDialogComponent("signin");
+                           setDialogComponent('signin');
                            setDialogOpen(true);
                         }}
                         variant="outline"
