@@ -1,31 +1,20 @@
 'use client';
 
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import DarkLogo from '@/../public/assets/black_brand_with_icon.png';
-import LightLogo from '@/../public/assets/white_brand_with_icon.png';
-import favicon from '@/../public/icons/favicon.ico';
-import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
+import { useState } from 'react';
 import Search from '@/components/navbar/Search';
+import { logoStore } from '@/stores/logo.store';
+import favicon from '@/../public/icons/favicon.ico';
 import MobileSearch from '@/components/navbar/MobileSearch';
 import Actions from '@/components/navbar/Actions';
 
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const isUserLoggedIn = false;
-   const { resolvedTheme } = useTheme();
-   const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
-
-   useEffect(() => {
-      if (resolvedTheme === 'dark') {
-         setLogo(LightLogo);
-      } else {
-         setLogo(DarkLogo);
-      }
-   }, [resolvedTheme]);
+   const {logo} = logoStore();
 
    return (
       <nav className="bg-background border-b sticky top-0 z-50">
