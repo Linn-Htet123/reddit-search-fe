@@ -11,13 +11,7 @@ export const PersonalOnBoardValidation = () => {
             .min(10, t('validation.age.min', { min: 10 }))
             .max(50, t('validation.age.max', { max: 50 }))
             .refine((val) => Number.isInteger(val), t('validation.age.integer')),
-         education: z
-            .string()
-            .min(1, t('validation.education.required'))
-            .refine(
-               (val) => ['high_school', 'bachelor', 'master', 'phd', 'other'].includes(val),
-               t('validation.education.valid')
-            ),
+         education: z.string().min(1, t('validation.education.required')),
       })
       .required();
 };

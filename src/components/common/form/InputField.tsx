@@ -12,6 +12,7 @@ interface InputFieldProps<T extends FieldValues> {
    label?: string;
    placeholder?: string;
    type?: string;
+   [x: string]: unknown;
 }
 
 export default function InputField<T extends FieldValues>({
@@ -20,6 +21,7 @@ export default function InputField<T extends FieldValues>({
    label,
    placeholder,
    type,
+   ...props
 }: Readonly<InputFieldProps<T>>) {
    const [showPassword, setShowPassword] = useState(false);
    const isPassword = type === 'password';
@@ -38,6 +40,7 @@ export default function InputField<T extends FieldValues>({
                         placeholder={placeholder}
                         className="text-sm sm:text-base pr-10"
                         {...field}
+                        {...props}
                      />
                      {isPassword && (
                         <button
