@@ -30,5 +30,6 @@
    "GoogleSignup": "Sign up with Google",
    "AlreadySignedUp": "Already have an account?",
    "Remember Me": "Remember Me",
-   "DontHaveAccount": "Don't have an account?"
+   "DontHaveAccount": "Don't have an account?",
+   "AskQuestion": "Ask Question"
 }

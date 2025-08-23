@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
-import "./globals.css";
-import ReactQueryProvider from "@/providers/ReactQueryProvider";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { ThemeProvider } from "@/providers/theme-provider";
-import { baseMetaData } from "@/meta/metadata";
-import ENV from "@/config/constants";
+import type { Metadata } from 'next';
+import { Nunito } from 'next/font/google';
+import './globals.css';
+import ReactQueryProvider from '@/providers/ReactQueryProvider';
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { ThemeProvider } from '@/providers/theme-provider';
+import { baseMetaData } from '@/meta/metadata';
+import ENV from '@/config/constants';
+import LogoStateProvider from '@/providers/LogoStateProvider';
 
 const nunitoSans = Nunito({
-   variable: "--font-nunito",
-   subsets: ["latin"],
+   variable: '--font-nunito',
+   subsets: ['latin'],
 });
 
 export const metadata: Metadata = baseMetaData;
@@ -27,7 +28,7 @@ export default function RootLayout({
             <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS} />
             <ReactQueryProvider>
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-                  {children}
+                  <LogoStateProvider>{children}</LogoStateProvider>
                </ThemeProvider>
             </ReactQueryProvider>
          </body>

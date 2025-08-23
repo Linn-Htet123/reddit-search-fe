@@ -12,7 +12,7 @@ import { ROLES, RoleType } from '@/constants';
 import ButtonGroupField from '../common/form/ButtonGroupField';
 import Mask from '../ui/mask';
 import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
-import EmailVerfiy from '../EmailVerify';
+import EmailVerfiy from '../common/EmailVerify';
 
 export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
