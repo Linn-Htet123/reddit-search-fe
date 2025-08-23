@@ -1,16 +1,16 @@
-import { SignupType, SignupValidation } from "@/validations/learner/signup";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { SignupType, SignupValidation } from '@/validations/learner/signup';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
 
 export const useLearnerSignup = () => {
    const [isSignupSuccess] = useState(true);
    const signupForm = useForm<SignupType>({
       resolver: zodResolver(SignupValidation()),
       defaultValues: {
-         username: "",
-         email: "",
-         password: "",
+         username: '',
+         email: '',
+         password: '',
          checkedAgree: [],
       },
    });
