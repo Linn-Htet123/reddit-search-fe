@@ -31,5 +31,10 @@
    "AlreadySignedUp": "Already have an account?",
    "Remember Me": "Remember Me",
    "DontHaveAccount": "Don't have an account?",
-   "AskQuestion": "Ask Question"
+   "AskQuestion": "Ask Question",
+   "verify-email":"Please verify your email",
+   "almost-there":" You're almost there! We sent an email to",
+   "verify":"Verify",
+   "can't-find-email":"Still can't find the email?",
+   "resend":"Resend"
 }
