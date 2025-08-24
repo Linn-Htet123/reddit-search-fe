@@ -16,7 +16,7 @@ export default function LearnerSignupForm() {
          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">
             <InputField
                control={form.control}
-               name="username"
+               name="fullName"
                label={t('Username')}
                placeholder={t('enter-username')}
             />
