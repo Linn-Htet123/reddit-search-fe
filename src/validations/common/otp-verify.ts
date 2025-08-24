@@ -1,11 +1,12 @@
-import { z } from "zod";
+import { useTranslations } from 'next-intl';
+import { z } from 'zod';
 
 export const OTPVerifyForm = () => {
+   const t = useTranslations();
    return z.object({
-      pin: z.string().min(6, {
-         message: 'Your one-time password must be 6 characters.',
-      }),
+      pin: z.string().min(6, { message: t('otp-error') }),
    });
 };
+
 
 export type OTPVerifyType = z.infer<ReturnType<typeof OTPVerifyForm>>;
