@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 export default function EducatorSignupForm() {
    const t = useTranslations();
 
-   const options = [{ value: 'checkedAgree', label: t('I agree to all Terms and Conditions') }];
+   const options = [{ value: 'checkedAgree', label: t('agree-terms') }];
    const { signupForm: form, onSignupSubmit: onSubmit } = useEducatorSignup();
    return (
       <Form {...form}>
@@ -17,19 +17,19 @@ export default function EducatorSignupForm() {
                control={form.control}
                name="username"
                label={t('Username')}
-               placeholder={t('Enter your username')}
+               placeholder={t('enter-username')}
             />
-            <InputField control={form.control} name="email" label={t('Email')} placeholder={t('Enter your email')} />
+            <InputField control={form.control} name="email" label={t('Email')} placeholder={t('enter-email')} />
             <InputField
                control={form.control}
                name="password"
                label={t('Password')}
-               placeholder={t('Enter your password')}
+               placeholder={t('enter-password')}
                type="password"
             />
             <CheckboxGroupField control={form.control} name="checkedAgree" options={options} />
             <Button type="submit" className="w-full mb-2">
-               {t('Signup')}
+               {t('signup')}
             </Button>
          </form>
       </Form>

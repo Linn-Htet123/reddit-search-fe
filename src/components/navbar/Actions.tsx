@@ -61,7 +61,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                </Button>
                <Button variant="outline" className=" md:rounded-full md:px-10 md:py-5">
                   <LucideMessageSquarePlus className="h-7 w-7" />
-                  <span className="hidden md:block">{t('AskQuestion')}</span>
+                  <span className="hidden md:block">{t('ask-question')}</span>
                </Button>
                <Profile />
             </>
@@ -77,7 +77,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  {t('SignIn')}
+                  {t('signIn')}
                </Button>
                <DialogBox
                   isHideHeader

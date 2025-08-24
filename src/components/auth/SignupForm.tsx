@@ -39,7 +39,7 @@ export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('Signup')}</h1>
-            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('SignupDescription')}</p>
+            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signup-description')}</p>
             <div>
                <div className=""></div>
                <ButtonGroupField
@@ -63,15 +63,15 @@ export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
 
                <p className="text-base text-gray-600 text-center mb-2">or</p>
                <Button type="button" variant="outline" className="w-full m-0">
-                  {t('GoogleSignup')}
+                  {t('google-signup')}
                   <span>
                      <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
                   </span>
                </Button>
                <p className="text-sm text-gray-500 mt-3">
-                  {t('AlreadySignedUp')}{' '}
+                  {t('already-signup')}{' '}
                   <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
-                     {t('SignIn')}
+                     {t('signin')}
                   </a>
                </p>
             </div>
