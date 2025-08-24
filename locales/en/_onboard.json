@@ -15,6 +15,7 @@
     "focus-area-step-description": "Choose topics you enjoy so we can tailor your content to match your passions.",
     "build-profile-step-title": "Build Profile",
     "build-profile-step-description": "To get better experience, add your details info to profile section.",
+    "clear-all": "Clear All",
     "validation": {
         "age": {
             "min": "Must be at least {min} years old",

@@ -34,7 +34,7 @@ export function Stepper({ steps, currentStep, className }: Readonly<StepperProps
                      {/* Icon */}
                      {Icon && (
                         <div
-                           className={`absolute left-2  p-3 rounded-full -translate-x-1/2 -translate-y-[2px] z-10 ${isActive ? 'bg-primary-muted border-3 border-primary' : 'bg-white'}`}
+                           className={`absolute left-2  p-3 rounded-full -translate-x-1/2 -translate-y-[2px] z-10 ${isActive ? 'bg-primary-muted border-3 border-primary' : 'bg-white dark:bg-accent'}`}
                         >
                            <Icon
                               className={cn(

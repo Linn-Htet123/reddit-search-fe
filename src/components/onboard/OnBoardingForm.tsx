@@ -16,7 +16,7 @@ export default function OnBoardingForm() {
             </div>
             <div className="absolute inset-0 flex justify-center items-center">
                <div className="px-15 pt-22">
-                  <Stepper currentStep={0} steps={ONBOARD_STEPS} />
+                  <Stepper currentStep={1} steps={ONBOARD_STEPS} />
                </div>
             </div>
          </Mask>
