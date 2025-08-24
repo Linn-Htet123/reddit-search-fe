@@ -9,15 +9,17 @@ import LightLogo from '@/../public/assets/white_brand_with_icon.png';
 import favicon from '@/../public/icons/favicon.ico';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import Search from '@/components/navbar/Search';
 import MobileSearch from '@/components/navbar/MobileSearch';
 import Actions from '@/components/navbar/Actions';
+import Search from '@/components/navbar/Search';
+import { useTranslations } from 'next-intl';
 
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const isUserLoggedIn = false;
    const { resolvedTheme } = useTheme();
    const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
+   const t = useTranslations();
 
    useEffect(() => {
       if (resolvedTheme === 'dark') {
@@ -30,10 +32,8 @@ export default function Navbar() {
    return (
       <nav className="bg-background border-b sticky top-0 z-50">
          <div className="mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Mobile Search Overlay */}
             {mobileSearchOpen && <MobileSearch setMobileSearchOpen={setMobileSearchOpen} />}
 
-            {/* --- Desktop Menu --- */}
             <div className="flex items-center justify-between h-18">
                <div className="flex items-center justify-start">
                   <div className="md:hidden flex items-center">
@@ -47,14 +47,10 @@ export default function Navbar() {
                   </Link>
                </div>
 
-               {/* Desktop Search Bar - Hidden on mobile */}
                <div className="hidden md:flex flex-1 justify-center">
-                  <div className="max-w-xl w-full">
-                     <Search placeholder="Search questions, answers, subjects..." />
-                  </div>
+                  <Search placeholder={t('search-placeholder')} />
                </div>
 
-               {/* Desktop Icons & Auth - Hidden on mobile */}
                <div className="flex items-center gap-1 md:gap-3">
                   <Actions isUserLoggedIn={isUserLoggedIn} setMobileSearchOpen={setMobileSearchOpen} />
                </div>

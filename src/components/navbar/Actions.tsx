@@ -9,6 +9,7 @@ import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/EmailVerify';
 import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
+import { useTranslations } from 'next-intl';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -20,6 +21,7 @@ type DialogComponentType = 'signup' | 'signin' | 'email-verify';
 const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
    const [dialogOpen, setDialogOpen] = useState(false);
    const [dialogComponent, setDialogComponent] = useState<DialogComponentType>('email-verify');
+   const t = useTranslations();
 
    let componentToShow;
    switch (dialogComponent) {
@@ -72,7 +74,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  Log In
+                  {t('LogIn')}
                </Button>
                <DialogBox
                   isHideHeader

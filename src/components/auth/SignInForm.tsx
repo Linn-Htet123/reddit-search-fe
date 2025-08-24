@@ -30,7 +30,7 @@ export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }
             </div>
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
-            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("SignIn")}</h1>
+            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("LogIn")}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SigninDescription")}</p>
             <Form {...form}>
                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">
@@ -54,7 +54,7 @@ export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
-                     {t("SignIn")}
+                     {t("LogIn")}
                   </Button>
                </form>
             </Form>
