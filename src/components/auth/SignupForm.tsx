@@ -70,7 +70,7 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}{' '}
                   <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
-                     {t('signIn')}
+                     {t("logIn")}
                   </a>
                </p>
             </div>

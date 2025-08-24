@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { Button } from '../ui/button';
 import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from 'lucide-react';
 import Profile from './Profile';
-import SwitchWithThemeAnimation from '../ui/switch-07';
 import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/common/EmailVerify';
 import SignupForm from '@/components/auth/SignupForm';
@@ -65,7 +64,6 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
             </>
          ) : (
             <>
-               <SwitchWithThemeAnimation />
                <Button
                   size="sm"
                   variant="outline"
@@ -75,7 +73,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  {t('signIn')}
+                  {t('logIn')}
                </Button>
                <DialogBox
                   isHideHeader
