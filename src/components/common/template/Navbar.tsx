@@ -1,14 +1,12 @@
 'use client';
 
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import DarkLogo from '@/../public/assets/black_brand_with_icon.png';
-import LightLogo from '@/../public/assets/white_brand_with_icon.png';
+import { useState } from 'react';
+import { logoStore } from '@/stores/logo.store';
 import favicon from '@/../public/icons/favicon.ico';
-import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import MobileSearch from '@/components/navbar/MobileSearch';
 import Actions from '@/components/navbar/Actions';
 import Search from '@/components/navbar/Search';
@@ -17,27 +15,18 @@ import { useTranslations } from 'next-intl';
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const isUserLoggedIn = false;
-   const { resolvedTheme } = useTheme();
-   const [logo, setLogo] = useState<StaticImageData>(DarkLogo);
+   const {logo} = logoStore();
    const t = useTranslations();
-
-   useEffect(() => {
-      if (resolvedTheme === 'dark') {
-         setLogo(LightLogo);
-      } else {
-         setLogo(DarkLogo);
-      }
-   }, [resolvedTheme]);
 
    return (
       <nav className="bg-background border-b sticky top-0 z-50">
-         <div className="mx-auto px-4 sm:px-6 lg:px-8">
+         <div className="mx-auto items-center px-4 sm:px-6 lg:px-8">
             {mobileSearchOpen && <MobileSearch setMobileSearchOpen={setMobileSearchOpen} />}
 
             <div className="flex items-center justify-between h-18">
                <div className="flex items-center justify-start">
                   <div className="md:hidden flex items-center">
-                     <Button variant="ghost" size="icon">
+                     <Button variant="ghost" size="icon" className="rounded-full mr-2">
                         <Menu className="h-10 w-10" />
                      </Button>
                   </div>

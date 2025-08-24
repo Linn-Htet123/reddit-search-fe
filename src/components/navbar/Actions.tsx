@@ -6,9 +6,10 @@ import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from 'lucide
 import Profile from './Profile';
 import SwitchWithThemeAnimation from '../ui/switch-07';
 import DialogBox from '../dialog/DialogBox';
-import EmailVerfiy from '@/components/EmailVerify';
+import EmailVerfiy from '@/components/common/EmailVerify';
 import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
+import LanguageSwitcher from '../common/LanguageSwitcher';
 import { useTranslations } from 'next-intl';
 
 type ActionsProps = {
@@ -58,7 +59,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                </Button>
                <Button variant="outline" className=" md:rounded-full md:px-10 md:py-5">
                   <LucideMessageSquarePlus className="h-7 w-7" />
-                  <span className="hidden md:block">Ask Question</span>
+                  <span className="hidden md:block">{t('ask-question')}</span>
                </Button>
                <Profile />
             </>
@@ -74,7 +75,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  {t('LogIn')}
+                  {t('logIn')}
                </Button>
                <DialogBox
                   isHideHeader
@@ -87,6 +88,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                />
             </>
          )}
+         <LanguageSwitcher />
       </>
    );
 };

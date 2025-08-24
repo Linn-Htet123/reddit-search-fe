@@ -1,17 +1,17 @@
-import Image from "next/image";
-import Register from "@/../public/assets/register-image.png";
-import Logo from "@/../public/assets/logo-white.png";
-import { useTranslations } from "next-intl";
-import { Button } from "../ui/button";
-import GoogleIcon from "@/../public/assets/google-icon.svg";
-import { Form } from "../ui/form";
-import { useSignIn } from "@/hooks/auth/useSignIn";
-import InputField from "../common/InputField";
-import { CheckboxField } from "../common/CheckboxField";
-import Link from "next/link";
-import Mask from "../ui/mask";
+import Image from 'next/image';
+import Register from '@/../public/assets/register-image.png';
+import Logo from '@/../public/assets/logo-white.png';
+import { useTranslations } from 'next-intl';
+import { Button } from '../ui/button';
+import GoogleIcon from '@/../public/assets/google-icon.svg';
+import { Form } from '../ui/form';
+import { useSignIn } from '@/hooks/auth/useSignIn';
+import InputField from '../common/InputField';
+import { CheckboxField } from '../common/CheckboxField';
+import Link from 'next/link';
+import Mask from '../ui/mask';
 
-export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }) {
+export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
 
@@ -23,28 +23,23 @@ export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }
             </div>
             <div className="absolute bottom-10 right-5 space-y-2 text-right">
                <h1 className="font-bold text-white text-4xl leading-tight italic">
-                  {t("Ask")}
-                  <br /> {t("Learn")} <br />& {t("Grow")}
+                  {t('ask')}
+                  <br /> {t('learn')} <br />& {t('grow')}
                </h1>
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
-            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t("LogIn")}</h1>
-            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t("SigninDescription")}</p>
+            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signIn')}</h1>
+            <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signin-description')}</p>
             <Form {...form}>
                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">
-                  <InputField
-                     control={form.control}
-                     name="email"
-                     label={t("Email")}
-                     placeholder={t("Enter your email")}
-                  />
+                  <InputField control={form.control} name="email" label={t('Email')} placeholder={t('enter-email')} />
                   <InputField
                      control={form.control}
                      name="password"
-                     label={t("Password")}
-                     placeholder={t("Enter your password")}
+                     label={t('Password')}
+                     placeholder={t('enter-password')}
                      type="password"
                   />
                   <div className="flex flex-row justify-between items-center gap-2">
@@ -54,21 +49,21 @@ export default function SignInForm({onSwitchForm}: { onSwitchForm?: () => void }
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
-                     {t("LogIn")}
+                     {t("logIn")}
                   </Button>
                </form>
             </Form>
             <p className="text-base text-gray-600 text-center mb-2">or</p>
             <Button type="button" variant="outline" className="w-full m-0">
-               {t("GoogleSignup")}
+               {t('google-signup')}
                <span>
                   <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
                </span>
             </Button>
             <p className="text-sm text-gray-600 mt-4">
-               {t("DontHaveAccount")}{" "}
+               {t('not-have-acc')}{' '}
                <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
-                  {t("Signup")}
+                  {t('signup')}
                </a>
             </p>
          </div>
