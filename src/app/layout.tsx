@@ -8,6 +8,7 @@ import { baseMetaData } from '@/meta/metadata';
 import ENV from '@/config/constants';
 import LogoStateProvider from '@/providers/LogoStateProvider';
 import AuthProvider from '@/providers/AuthProvider';
+import { Toaster } from '@/components/ui/sonner';
 
 const nunitoSans = Nunito({
    variable: '--font-nunito',
@@ -31,6 +32,7 @@ export default function RootLayout({
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                   <AuthProvider>
                      <LogoStateProvider>{children}</LogoStateProvider>
+                     <Toaster />
                   </AuthProvider>
                </ThemeProvider>
             </ReactQueryProvider>
