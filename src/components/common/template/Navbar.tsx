@@ -23,10 +23,10 @@ export default function Navbar() {
          <div className="mx-auto items-center px-4 sm:px-6 lg:px-8">
             {mobileSearchOpen && <MobileSearch setMobileSearchOpen={setMobileSearchOpen} />}
 
-            <div className="flex items-center justify-between h-18">
+            <div className="flex gap-3 items-center justify-between h-18">
                <div className="flex items-center justify-start">
                   <div className="md:hidden flex items-center">
-                     <Button variant="ghost" size="icon" className="rounded-full mr-2">
+                     <Button variant="ghost" size="icon" className="rounded-full">
                         <Menu className="h-10 w-10" />
                      </Button>
                   </div>

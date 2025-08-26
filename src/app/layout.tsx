@@ -7,6 +7,9 @@ import { ThemeProvider } from '@/providers/theme-provider';
 import { baseMetaData } from '@/meta/metadata';
 import ENV from '@/config/constants';
 import LogoStateProvider from '@/providers/LogoStateProvider';
+import { Toaster } from '@/components/ui/sonner';
+import AuthProvider from '@/providers/AuthProvider';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const nunitoSans = Nunito({
    variable: '--font-nunito',
@@ -28,7 +31,14 @@ export default function RootLayout({
             <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS} />
             <ReactQueryProvider>
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-                  <LogoStateProvider>{children}</LogoStateProvider>
+                  <AuthProvider>
+                     <LogoStateProvider>
+                        <GoogleOAuthProvider clientId="566213737979-0di4cd9f0bt1j9f7k7enhjqkdok0dju9.apps.googleusercontent.com">
+                           {children}
+                        </GoogleOAuthProvider>
+                     </LogoStateProvider>
+                     <Toaster expand richColors />
+                  </AuthProvider>
                </ThemeProvider>
             </ReactQueryProvider>
          </body>

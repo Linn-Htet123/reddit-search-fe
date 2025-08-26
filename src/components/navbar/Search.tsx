@@ -125,7 +125,7 @@ export default function Search({ placeholder = 'Search...' }: SearchProps) {
    };
 
    return (
-      <div ref={containerRef} className="w-full max-w-2xl mx-auto">
+      <div ref={containerRef} className="relative w-full max-w-2xl mx-auto">
          <div className="relative flex items-center w-full">
             <SearchIcon className="absolute left-4 h-5 w-5 text-gray-600 dark:text-gray-300" />
             <Input
@@ -186,6 +186,7 @@ export default function Search({ placeholder = 'Search...' }: SearchProps) {
                suggestions={suggestions}
                selectedIndex={selectedIndex}
                onSelect={handleSuggestionClick}
+               className='absolute z-10 mt-1 w-full max-w-2xl overflow-y-auto rounded-md border bg-background shadow-sm'
             />
          )}
       </div>

@@ -1,16 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Button } from '../ui/button';
 import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from 'lucide-react';
 import Profile from './Profile';
-import SwitchWithThemeAnimation from '../ui/switch-07';
 import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/common/EmailVerify';
 // import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import { useTranslations } from 'next-intl';
+import { useDialogStore } from '@/stores/zustand/dialog.store';
+import SignupForm from '../auth/SignupForm';
 import OnBoardingForm from '../onboard/OnBoardingForm';
 
 type ActionsProps = {
@@ -18,24 +19,27 @@ type ActionsProps = {
    setMobileSearchOpen: (open: boolean) => void;
 };
 
-type DialogComponentType = 'signup' | 'signin' | 'email-verify';
+// type DialogComponentType = 'signup' | 'signin' | 'email-verify';
 
 const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
-   const [dialogOpen, setDialogOpen] = useState(false);
-   const [dialogComponent, setDialogComponent] = useState<DialogComponentType>('email-verify');
+   // const [dialogOpen, setDialogOpen] = useState(false);
+   // const [dialogComponent, setDialogComponent] = useState<DialogComponentType>();
    const t = useTranslations();
+   const { isOpen, component, openDialog, closeDialog, switchDialog } = useDialogStore();
 
-   let componentToShow;
-   switch (dialogComponent) {
+   let componentToShow = null;
+   switch (component) {
       case 'signup':
-         // componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
-         componentToShow = <OnBoardingForm />;
+         componentToShow = <SignupForm onSwitchForm={() => switchDialog('signin')} />;
          break;
       case 'signin':
-         componentToShow = <SignInForm onSwitchForm={() => setDialogComponent('signup')} />;
+         componentToShow = <SignInForm onSwitchForm={() => switchDialog('signup')} />;
          break;
       case 'email-verify':
          componentToShow = <EmailVerfiy />;
+         break;
+      case 'on-boarding':
+         componentToShow = <OnBoardingForm />;
          break;
       default:
          componentToShow = null;
@@ -67,25 +71,19 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
             </>
          ) : (
             <>
-               <SwitchWithThemeAnimation />
                <Button
                   size="sm"
                   variant="outline"
                   className="rounded-full p-4 md:p-5 font-semibold text-primary border-primary"
-                  onClick={() => {
-                     setDialogComponent('signin');
-                     setDialogOpen(true);
-                  }}
+                  onClick={() => openDialog('signin')}
                >
                   {t('logIn')}
                </Button>
                <DialogBox
                   isHideHeader
                   className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
-                  isOpen={dialogOpen}
-                  onOpenChange={() => {
-                     setDialogOpen(!dialogOpen);
-                  }}
+                  isOpen={isOpen}
+                  onOpenChange={closeDialog}
                   component={componentToShow}
                />
             </>

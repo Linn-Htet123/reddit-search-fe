@@ -6,16 +6,17 @@ interface SearchSuggestionsProps {
    suggestions: string[];
    selectedIndex: number;
    onSelect: (value: string) => void;
+   className?: string;
 }
 
-export function SearchSuggestions({ suggestions, selectedIndex, onSelect }: SearchSuggestionsProps) {
+export function SearchSuggestions({ suggestions, selectedIndex, onSelect, className }: SearchSuggestionsProps) {
    if (!suggestions.length) return null;
 
    return (
       <ul
          id="suggestions-list"
-         className="mt-1 bg-background border rounded-md shadow-sm absolute z-10 max-w-2xl w-full 
-                    max-h-80 overflow-y-auto scrollbar-hide"
+         className={`mt-1 bg-background border rounded-md shadow-sm absolute z-10 max-w-2xl w-full 
+                    max-h-80 overflow-y-auto scrollbar-hide ${className}`}
          role="listbox"
       >
          {suggestions.map((suggestion, index) => (

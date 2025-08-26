@@ -3,7 +3,6 @@ import Register from '@/../public/assets/register-image.png';
 import Logo from '@/../public/assets/logo-white.png';
 import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
-import GoogleIcon from '@/../public/assets/google-icon.svg';
 import { Form } from '../ui/form';
 import { useSignIn } from '@/hooks/auth/useSignIn';
 import InputField from '../common/form/InputField';
@@ -29,8 +28,8 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-22 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
-            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signin')}</h1>
+         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
+            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('logIn')}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signin-description')}</p>
             <Form {...form}>
                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">
@@ -43,23 +42,18 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                      type="password"
                   />
                   <div className="flex flex-row justify-between items-center gap-2">
-                     <CheckboxField control={form.control} name="rememberMe" label="Remember Me" />
+                     <CheckboxField control={form.control} name="rememberMe" label={t('remember-me')} />
                      <Link href="forgot-password" className="text-primary text-sm">
-                        Forgot password?
+                        {t('forgot-password')}?
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
-                     {t("logIn")}
+                     {t('logIn')}
                   </Button>
                </form>
             </Form>
-            <p className="text-base text-gray-600 text-center mb-2">or</p>
-            <Button type="button" variant="outline" className="w-full m-0">
-               {t('google-signup')}
-               <span>
-                  <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
-               </span>
-            </Button>
+            {/* <p className="text-base text-gray-600 text-center mb-2">or</p> */}
+            {/* <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => toast.error('Failed to login with Google')} /> */}
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
                <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
