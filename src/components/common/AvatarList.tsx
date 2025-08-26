@@ -3,11 +3,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
 interface AvatarListProps {
+   selectedAvatar: number | string;
    avatars: { id: number; name: string; imageUrl: string }[]; // this structure may change later
    onChange?: (value: number) => void;
 }
-export const AvatarList = ({ avatars, onChange }: AvatarListProps) => {
-   const [selectedAvatar, setSelectedAvatar] = useState<number | null>(avatars[0]?.id || null);
+export const AvatarList = ({ selectedAvatar: selectedAvatarId, avatars, onChange }: AvatarListProps) => {
+   const [selectedAvatar, setSelectedAvatar] = useState<number | string>(selectedAvatarId || avatars[0]?.id);
 
    const handleAvatarClick = (id: number) => {
       onChange?.(id);

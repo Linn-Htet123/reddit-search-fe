@@ -5,9 +5,13 @@ import { Stepper } from '../ui/stepper';
 import Mask from '../ui/mask';
 import { useGetOnBoardSteps } from '@/constants/onboard';
 import BuildProfileOnBoard from './BuildProfileOnBoard';
+import { useOnBoardStore } from '@/stores/zustand/onboard.store';
+import { PersonalInfoOnBoard } from './PersonalInfoOnBoard';
+import FocusAreaOnBoard from './FocusAreaOnBoard';
 
 export default function OnBoardingForm() {
    const ONBOARD_STEPS = useGetOnBoardSteps();
+   const { currentStep } = useOnBoardStore();
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90dvh] h-[90dvh]">
          <Mask background={Register}>
@@ -16,12 +20,14 @@ export default function OnBoardingForm() {
             </div>
             <div className="absolute inset-0 flex justify-center items-center">
                <div className="px-15 pt-22">
-                  <Stepper currentStep={1} steps={ONBOARD_STEPS} />
+                  <Stepper currentStep={currentStep} steps={ONBOARD_STEPS} />
                </div>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
-            <BuildProfileOnBoard />
+         <div className="lg:px-10 xl:px-22 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
+            {currentStep === 0 && <PersonalInfoOnBoard />}
+            {currentStep === 1 && <FocusAreaOnBoard />}
+            {currentStep === 2 && <BuildProfileOnBoard />}
          </div>
       </div>
    );

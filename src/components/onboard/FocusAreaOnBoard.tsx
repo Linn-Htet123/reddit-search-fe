@@ -1,12 +1,13 @@
 import { useTranslations } from 'next-intl';
 import { TagInputs } from '../common/TagInputs';
 import { Button } from '../ui/button';
-import { useState } from 'react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import { useOnBoardStore } from '@/stores/zustand/onboard.store';
 
 const FocusAreaOnBoard = () => {
    const t = useTranslations();
-   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+   const { backStep, nextStep, setFocusAreas, focusAreas } = useOnBoardStore();
+
    // this will be replaced by API data in the future
    const INTERESTS = {
       // --- MVP Focus: Grade 10 Matriculation Exam (In English) ---
@@ -141,7 +142,13 @@ const FocusAreaOnBoard = () => {
    };
 
    const handleSelectionChange = (selected: string[]) => {
-      setSelectedInterests(selected);
+      setFocusAreas(selected);
+   };
+   const handleClickBack = () => {
+      backStep();
+   };
+   const handleClickNext = () => {
+      nextStep();
    };
 
    return (
@@ -156,29 +163,30 @@ const FocusAreaOnBoard = () => {
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('interests-description')}</p> */}
 
             <div className="px-3 h-90 overflow-y-scroll">
-               <TagInputs tags={INTERESTS} onChange={handleSelectionChange} />
+               <TagInputs tags={INTERESTS} selectedTags={focusAreas} onChange={handleSelectionChange} />
             </div>
 
             <div className="flex justify-end gap-2 mt-8">
-               <Button variant="outline">Back</Button>
+               <Button variant="outline" onClick={handleClickBack}>
+                  Back
+               </Button>
 
                <TooltipProvider>
                   <Tooltip>
                      <TooltipTrigger asChild>
-                        <span className={selectedInterests.length === 0 ? 'cursor-not-allowed' : ''}>
+                        <span className={focusAreas.length === 0 ? 'cursor-not-allowed' : ''}>
                            <Button
+                              onClick={handleClickNext}
                               type="submit"
-                              disabled={selectedInterests.length === 0}
-                              className={selectedInterests.length === 0 ? 'pointer-events-none' : ''}
+                              disabled={focusAreas.length === 0}
+                              className={focusAreas.length === 0 ? 'pointer-events-none' : ''}
                            >
                               Next
                            </Button>
                         </span>
                      </TooltipTrigger>
 
-                     {selectedInterests.length === 0 && (
-                        <TooltipContent>{t('please-select-one-interest')}</TooltipContent>
-                     )}
+                     {focusAreas.length === 0 && <TooltipContent>{t('please-select-one-interest')}</TooltipContent>}
                   </Tooltip>
                </TooltipProvider>
             </div>

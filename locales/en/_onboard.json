@@ -20,6 +20,9 @@
     "choose-your-avatar": "Choose your avatar",
     "choose-your-avatar-description": "Choose how you want to appear on our platform.",
     "validation": {
+        "gender": {
+            "required": "Gender is required"
+        },
         "age": {
             "min": "Must be at least {min} years old",
             "max": "Cannot be older than {max} years",

@@ -20,6 +20,9 @@
     "choose-your-avatar": "Choose your avatar",
     "choose-your-avatar-description": "Choose how you want to appear on our platform.",
     "validation": {
+        "gender": {
+            "required": "လိင် ရွေးချယ်ရန် လိုအပ်ပါသည်"
+        },
         "age": {
             "min": "အသက် {min} နှစ် အနည်းဆုံးရှိရမည်",
             "max": "အသက် {max} နှစ်ထက် မကြီးရ",

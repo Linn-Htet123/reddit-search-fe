@@ -1,3 +1,4 @@
+import { GENDER } from '@/constants/gender';
 import { useTranslations } from 'next-intl';
 import { z } from 'zod';
 
@@ -6,6 +7,9 @@ export const PersonalOnBoardValidation = () => {
 
    return z
       .object({
+         gender: z.enum(GENDER, {
+            error: () => t('validation.gender.required'),
+         }),
          age: z
             .number()
             .min(10, t('validation.age.min', { min: 10 }))

@@ -34,6 +34,7 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({
          <div className="grid grid-flow-col gap-2 mb-5">
             {options.map((option) => (
                <Button
+                  type="button"
                   key={option.value}
                   onClick={() => onChange(option.value)}
                   className={clsx(buttonClassName, value === option.value && activeButtonClassName)}

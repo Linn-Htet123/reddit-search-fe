@@ -1,6 +1,5 @@
 import ButtonGroupField from '../common/form/ButtonGroupField';
-import { GENDER, GenderType } from '@/constants/gender';
-import { useState } from 'react';
+import { GENDER } from '@/constants/gender';
 import { Mars, Venus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Label } from '../ui/label';
@@ -8,31 +7,28 @@ import { Slider } from '../ui/slider';
 import { Button, buttonVariants } from '../ui/button';
 import { cn } from '@/lib/utils';
 import SelectField from '../common/form/SelectField';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PersonalOnBoardValidation, PersonalOnBoardType } from '@/validations/onboard/person-info';
 import { Form } from '../ui/form';
+import { useOnBoardStore } from '@/stores/zustand/onboard.store';
 
 export const PersonalInfoOnBoard = () => {
    const t = useTranslations();
-   const [gender, setGender] = useState<GenderType>(GENDER.MALE);
    const MIN_AGE = 10;
    const MAX_AGE = 50;
+   const { nextStep, setPersonalInformation, personalInformation } = useOnBoardStore();
 
    const form = useForm<PersonalOnBoardType>({
       resolver: zodResolver(PersonalOnBoardValidation()),
-      defaultValues: {
-         age: 20,
-         education: '',
-      },
+      defaultValues: personalInformation!,
    });
 
    const age = form.watch('age');
 
    const onSubmit = (data: PersonalOnBoardType) => {
-      // This function runs if the form data is valid.
-      // console.log({ ...data, gender });
-      alert('Form submitted successfully!' + JSON.stringify({ ...data }));
+      setPersonalInformation({ ...data });
+      nextStep();
    };
 
    return (
@@ -44,21 +40,19 @@ export const PersonalInfoOnBoard = () => {
             <Form {...form}>
                <form onSubmit={form.handleSubmit(onSubmit)}>
                   <Label className="sm:text-base text-sm font-normal mb-2">{t('gender')}</Label>
-                  <ButtonGroupField
-                     options={[
-                        {
-                           value: GENDER.MALE,
-                           label: t('male'),
-                           icon: <Mars />,
-                        },
-                        {
-                           value: GENDER.FEMALE,
-                           label: t('female'),
-                           icon: <Venus />,
-                        },
-                     ]}
-                     value={gender}
-                     onChange={(value) => setGender(value as GenderType)}
+                  <Controller
+                     control={form.control}
+                     name="gender"
+                     render={({ field }) => (
+                        <ButtonGroupField
+                           options={[
+                              { value: GENDER.MALE, label: t('male'), icon: <Mars /> },
+                              { value: GENDER.FEMALE, label: t('female'), icon: <Venus /> },
+                           ]}
+                           value={field.value}
+                           onChange={field.onChange}
+                        />
+                     )}
                   />
                   <div className="mb-3">
                      <Label className="sm:text-base text-sm font-normal">{t('age')}</Label>
@@ -103,7 +97,9 @@ export const PersonalInfoOnBoard = () => {
                      />
                   </div>
                   <div className="flex justify-end gap-2">
-                     <Button variant="outline">Skip</Button>
+                     <Button variant="outline" type="button">
+                        Skip
+                     </Button>
                      <Button type="submit">Next</Button>
                   </div>
                </form>

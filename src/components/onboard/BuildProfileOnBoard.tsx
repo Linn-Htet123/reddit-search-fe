@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
 import { AvatarList } from '../common/AvatarList';
 import { Button } from '../ui/button';
-import { useState } from 'react';
+import { useOnBoardStore } from '@/stores/zustand/onboard.store';
 
 const BuildProfileOnBoard = () => {
    const t = useTranslations();
-   const [selectedAvatarId, setSelectedAvatarId] = useState<number | null>(null);
+   const { backStep, setOnBoardAvatarId, onBoardAvatarId } = useOnBoardStore();
 
    // this data will be replace by the api later
    const avatar = [
@@ -42,7 +42,11 @@ const BuildProfileOnBoard = () => {
    ];
 
    const handleSelectionChange = (id: number) => {
-      setSelectedAvatarId(id);
+      setOnBoardAvatarId(id);
+   };
+
+   const handleClickBack = () => {
+      backStep();
    };
 
    return (
@@ -53,12 +57,12 @@ const BuildProfileOnBoard = () => {
          </p>
 
          <div>
-            <AvatarList avatars={avatar} onChange={handleSelectionChange} />
+            <AvatarList selectedAvatar={onBoardAvatarId} avatars={avatar} onChange={handleSelectionChange} />
          </div>
-         <div className="hidden">{selectedAvatarId}</div>
-
          <div className="flex justify-end gap-2 mt-8">
-            <Button variant="outline">Back</Button>
+            <Button variant="outline" onClick={handleClickBack}>
+               Back
+            </Button>
             <Button type="submit">Finish</Button>
          </div>
       </div>
