@@ -1,7 +1,7 @@
 // stores/dialog.store.ts
 import { create } from 'zustand';
 
-export type DialogComponent = 'signup' | 'signin' | 'email-verify' | null;
+export type DialogComponent = 'signup' | 'signin' | 'email-verify' | 'on-boarding' | null;
 
 interface DialogState {
    isOpen: boolean;

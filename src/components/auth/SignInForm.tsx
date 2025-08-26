@@ -52,7 +52,8 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                   </Button>
                </form>
             </Form>
-            <p className="text-base text-gray-600 text-center mb-2">or</p>
+            {/* <p className="text-base text-gray-600 text-center mb-2">or</p> */}
+            {/* <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => toast.error('Failed to login with Google')} /> */}
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
                <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">

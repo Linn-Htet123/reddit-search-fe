@@ -12,6 +12,7 @@ import LanguageSwitcher from '../common/LanguageSwitcher';
 import { useTranslations } from 'next-intl';
 import { useDialogStore } from '@/stores/zustand/dialog.store';
 import SignupForm from '../auth/SignupForm';
+import OnBoardingForm from '../onboard/OnBoardingForm';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -36,6 +37,9 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
          break;
       case 'email-verify':
          componentToShow = <EmailVerfiy />;
+         break;
+      case 'on-boarding':
+         componentToShow = <OnBoardingForm />;
          break;
       default:
          componentToShow = null;

@@ -31,6 +31,7 @@ export const useLearnerSignup = () => {
          {
             onSuccess: () => {
                toast.success('Logged in successfully with Google');
+               switchDialog('on-boarding');
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
@@ -47,7 +48,7 @@ export const useLearnerSignup = () => {
       register(data, {
          onSuccess: async () => {
             toast.success('Registered successfully');
-            switchDialog('email-verify');
+            switchDialog('on-boarding');
          },
          onError: (error) => {
             if (error instanceof AxiosError) {
