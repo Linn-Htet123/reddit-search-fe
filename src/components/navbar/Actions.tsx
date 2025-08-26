@@ -75,7 +75,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  {t('signIn')}
+                  {t('logIn')}
                </Button>
                <DialogBox
                   isHideHeader

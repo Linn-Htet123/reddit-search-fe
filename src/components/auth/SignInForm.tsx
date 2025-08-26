@@ -49,7 +49,7 @@ export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
-                     {t('signIn')}
+                     {t("logIn")}
                   </Button>
                </form>
             </Form>
