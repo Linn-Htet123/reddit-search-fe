@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 
 export const useLearnerSignup = () => {
-   const [isSignupSuccess] = useState(true);
+   const [isSignupSuccess] = useState(false);
    const signupForm = useForm<SignupType>({
       resolver: zodResolver(SignupValidation()),
       defaultValues: {

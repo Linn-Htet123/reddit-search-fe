@@ -6,12 +6,12 @@ import { Button } from '../ui/button';
 import GoogleIcon from '@/../public/assets/google-icon.svg';
 import { Form } from '../ui/form';
 import { useSignIn } from '@/hooks/auth/useSignIn';
-import InputField from '../common/InputField';
-import { CheckboxField } from '../common/CheckboxField';
+import InputField from '../common/form/InputField';
+import { CheckboxField } from '../common/form/CheckboxField';
 import Link from 'next/link';
 import Mask from '../ui/mask';
 
-export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
+export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
 
@@ -29,8 +29,8 @@ export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
-            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signIn')}</h1>
+         <div className="lg:px-10 xl:px-22 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">
+            <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signin')}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signin-description')}</p>
             <Form {...form}>
                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">

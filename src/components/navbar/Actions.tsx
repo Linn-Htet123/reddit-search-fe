@@ -7,10 +7,11 @@ import Profile from './Profile';
 import SwitchWithThemeAnimation from '../ui/switch-07';
 import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/common/EmailVerify';
-import SignupForm from '@/components/auth/SignupForm';
+// import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import { useTranslations } from 'next-intl';
+import OnBoardingForm from '../onboard/OnBoardingForm';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -27,7 +28,8 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
    let componentToShow;
    switch (dialogComponent) {
       case 'signup':
-         componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
+         // componentToShow = <SignupForm onSwitchForm={() => setDialogComponent('signin')} />;
+         componentToShow = <OnBoardingForm />;
          break;
       case 'signin':
          componentToShow = <SignInForm onSwitchForm={() => setDialogComponent('signup')} />;
@@ -79,7 +81,7 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                </Button>
                <DialogBox
                   isHideHeader
-                  className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
+                  className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
                   isOpen={dialogOpen}
                   onOpenChange={() => {
                      setDialogOpen(!dialogOpen);

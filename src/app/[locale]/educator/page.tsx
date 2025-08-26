@@ -1,4 +1,3 @@
-"use client";
 import { educatorMetaData } from "@/meta/metadata";
 import { usePost } from "@/services/teacher/teacherServices";
 import { Metadata } from "next";
