@@ -13,7 +13,7 @@ export default function OnBoardingForm() {
    const ONBOARD_STEPS = useGetOnBoardSteps();
    const { currentStep } = useOnBoardStore();
    return (
-      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90dvh] h-[90dvh]">
+      <div className="grid grid-cols-1 md:grid-cols-[50%_50%] lg:grid-cols-[40%_60%] max-h-[90dvh] h-[90dvh]">
          <Mask background={Register}>
             <div className="absolute top-4 left-5">
                <Image src={Logo} width={200} height={200} loading="lazy" alt="Logo" />
