@@ -24,7 +24,7 @@ export default function RootLayout({
    children: React.ReactNode;
 }>) {
    return (
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
          <link rel="manifest" href="/manifest.json" />
          <body className={`${nunitoSans.className}  antialiased`}>
             <GoogleTagManager gtmId={ENV.GOOGLE_TAG_MANAGER} />

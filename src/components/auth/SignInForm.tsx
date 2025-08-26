@@ -5,12 +5,12 @@ import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import { Form } from '../ui/form';
 import { useSignIn } from '@/hooks/auth/useSignIn';
-import InputField from '../common/InputField';
-import { CheckboxField } from '../common/CheckboxField';
+import InputField from '../common/form/InputField';
+import { CheckboxField } from '../common/form/CheckboxField';
 import Link from 'next/link';
 import Mask from '../ui/mask';
 
-export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
+export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
    const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
 

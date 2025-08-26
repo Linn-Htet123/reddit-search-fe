@@ -6,11 +6,12 @@ import { Bell, LucideMessageSquarePlus, MessageCircle, SearchIcon } from 'lucide
 import Profile from './Profile';
 import DialogBox from '../dialog/DialogBox';
 import EmailVerfiy from '@/components/common/EmailVerify';
-import SignupForm from '@/components/auth/SignupForm';
+// import SignupForm from '@/components/auth/SignupForm';
 import SignInForm from '@/components/auth/SignInForm';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import { useTranslations } from 'next-intl';
 import { useDialogStore } from '@/stores/zustand/dialog.store';
+import SignupForm from '../auth/SignupForm';
 
 type ActionsProps = {
    isUserLoggedIn: boolean;
@@ -70,13 +71,13 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                   size="sm"
                   variant="outline"
                   className="rounded-full p-4 md:p-5 font-semibold text-primary border-primary"
-                  onClick={()=>openDialog("signin")}
+                  onClick={() => openDialog('signin')}
                >
                   {t('logIn')}
                </Button>
                <DialogBox
                   isHideHeader
-                  className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
+                  className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
                   isOpen={isOpen}
                   onOpenChange={closeDialog}
                   component={componentToShow}

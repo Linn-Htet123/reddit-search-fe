@@ -1,5 +1,5 @@
-import InputField from '../InputField';
-import { CheckboxGroupField } from '../CheckboxGroupField';
+import InputField from '../form/InputField';
+import { CheckboxGroupField } from '../form/CheckboxGroupField';
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
 import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';

@@ -7,7 +7,7 @@ import EducatorSignupForm from '../common/educator/EducatorSignupForm';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ROLES, RoleType } from '@/constants';
-import ButtonGroupField from '../common/ButtonGroupField';
+import ButtonGroupField from '../common/form/ButtonGroupField';
 import Mask from '../ui/mask';
 import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
@@ -16,7 +16,7 @@ import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
 // import { Button } from '../ui/button';
 import { toast } from 'sonner';
 
-export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
+export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
    const { googleEducatorLogin } = useEducatorSignup();
@@ -44,7 +44,7 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
+         <div className="lg:px-10 xl:px-22 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signup')}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signup-description')}</p>
             <div>
@@ -72,9 +72,9 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                   onError={() => toast.error('Failed to login with Google')}
                />
                <p className="text-sm text-gray-500 mt-3">
-                  {t('already-signup')}{' '}
-                  <a onClick={onSwitchForm} className="text-primary cursor-pointer">
-                     {t('logIn')}
+                  {t('already-signup')}
+                  <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
+                     {t("logIn")}
                   </a>
                </p>
             </div>

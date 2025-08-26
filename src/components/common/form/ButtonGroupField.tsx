@@ -1,7 +1,7 @@
-import React from "react";
+import React from 'react';
 
-import clsx from "clsx";
-import { Button } from "../ui/button";
+import clsx from 'clsx';
+import { Button } from '@/components/ui/button';
 
 interface ButtonGroupOption {
    value: string;
@@ -23,9 +23,9 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({
    options,
    value,
    onChange,
-   className = "",
-   buttonClassName = "px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-primary-muted hover:text-primary",
-   activeButtonClassName = "bg-primary-muted text-primary border-primary dark:bg-primary dark:text-black",
+   className = '',
+   buttonClassName = 'px-15 py-7 w-full md:text-base transition bg-white text-black border border-gray-300 hover:bg-primary-muted hover:text-primary',
+   activeButtonClassName = 'bg-primary-muted text-primary border-primary dark:bg-primary dark:text-black',
 
    children,
 }) => {
@@ -34,6 +34,7 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({
          <div className="grid grid-flow-col gap-2 mb-5">
             {options.map((option) => (
                <Button
+                  type="button"
                   key={option.value}
                   onClick={() => onChange(option.value)}
                   className={clsx(buttonClassName, value === option.value && activeButtonClassName)}
@@ -44,7 +45,7 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({
             ))}
          </div>
 
-         {typeof children === "function" ? children(value) : children}
+         {typeof children === 'function' ? children(value) : children}
       </div>
    );
 };

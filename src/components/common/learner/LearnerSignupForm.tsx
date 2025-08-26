@@ -1,9 +1,9 @@
-import InputField from '../InputField';
-import { CheckboxGroupField } from '../CheckboxGroupField';
 import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
+import InputField from '../form/InputField';
+import { CheckboxGroupField } from '../form/CheckboxGroupField';
 
 export default function LearnerSignupForm() {
    const t = useTranslations();
