@@ -1,5 +1,5 @@
-import InputField from '../InputField';
-import { CheckboxGroupField } from '../CheckboxGroupField';
+import InputField from '../form/InputField';
+import { CheckboxGroupField } from '../form/CheckboxGroupField';
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
 import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
@@ -10,12 +10,13 @@ export default function EducatorSignupForm() {
 
    const options = [{ value: 'checkedAgree', label: t('agree-terms') }];
    const { signupForm: form, onSignupSubmit: onSubmit } = useEducatorSignup();
+
    return (
       <Form {...form}>
          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">
             <InputField
                control={form.control}
-               name="username"
+               name="fullName"
                label={t('Username')}
                placeholder={t('enter-username')}
             />

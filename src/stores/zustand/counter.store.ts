@@ -1,6 +1,5 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
-// stores/interfaces/counter-store.interface.ts
 export interface CounterStore {
    count: number;
    increment: () => void;

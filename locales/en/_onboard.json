@@ -2,5 +2,35 @@
     "let-get-started": "Let's get started",
     "on-boarding-description": "Help us personalize your learning experience by sharing a few basics about yourself.",
     "male": "Male",
-    "female": "Female"
+    "female": "Female",
+    "gender": "Gender",
+    "age": "Age",
+    "learrning-interests": "Learning Interests",
+    "learning-interests-description": "Tell us what excites you! We’ll show you content that fites your interests.",
+    "interests": "Interests",
+    "interests-description": "Please choose one or more interests - you can always adjust this later.",
+    "personal-info-step-title": "Personal Information",
+    "personal-info-step-description": "Tell us about yourself, your education level and your gender.",
+    "focus-area-step-title": "Focus Areas",
+    "focus-area-step-description": "Choose topics you enjoy so we can tailor your content to match your passions.",
+    "build-profile-step-title": "Build Profile",
+    "build-profile-step-description": "To get better experience, add your details info to profile section.",
+    "clear-all": "Clear All",
+    "please-select-one-interest": "Please select at least one interest",
+    "choose-your-avatar": "Choose your avatar",
+    "choose-your-avatar-description": "Choose how you want to appear on our platform.",
+    "validation": {
+        "gender": {
+            "required": "Gender is required"
+        },
+        "age": {
+            "min": "Must be at least {min} years old",
+            "max": "Cannot be older than {max} years",
+            "integer": "Age must be a whole number"
+        },
+        "education": {
+            "required": "Education level is required",
+            "valid": "Please select a valid education level"
+        }
+    }
 }

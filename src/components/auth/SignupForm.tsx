@@ -2,26 +2,33 @@ import Register from '@/../public/assets/register-image.png';
 import Image from 'next/image';
 import Logo from '@/../public/assets/logo-white.png';
 import { BookOpen, GraduationCap } from 'lucide-react';
-import { Button } from '../ui/button';
-import GoogleIcon from '@/../public/assets/google-icon.svg';
 import LearnerSignupForm from '../common/learner/LearnerSignupForm';
 import EducatorSignupForm from '../common/educator/EducatorSignupForm';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ROLES, RoleType } from '@/constants';
-import ButtonGroupField from '../common/ButtonGroupField';
+import ButtonGroupField from '../common/form/ButtonGroupField';
 import Mask from '../ui/mask';
+import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
+import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
-import EmailVerfiy from '../common/EmailVerify';
+// import GoogleIcon from '@/../public/assets/google-icon.svg';
+// import { Button } from '../ui/button';
+import { toast } from 'sonner';
 
-export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
+export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
-   const { isSignupSuccess } = useLearnerSignup();
+   const { googleEducatorLogin } = useEducatorSignup();
+   const { googleLearnerSignup } = useLearnerSignup();
 
-   if (isSignupSuccess) {
-      return <EmailVerfiy />;
-   }
+   const handleGoogleSuccess = (response: CredentialResponse) => {
+      if (role === ROLES.LEARNER) {
+         googleLearnerSignup(response);
+      } else {
+         googleEducatorLogin(response);
+      }
+   };
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -37,7 +44,7 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
-         <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
+         <div className="lg:px-10 xl:px-22 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
             <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('signup')}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('signup-description')}</p>
             <div>
@@ -59,16 +66,13 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                >
                   {role === ROLES.LEARNER ? <LearnerSignupForm /> : <EducatorSignupForm />}
                </ButtonGroupField>
-
                <p className="text-base text-gray-600 text-center mb-2">or</p>
-               <Button type="button" variant="outline" className="w-full m-0">
-                  {t('google-signup')}
-                  <span>
-                     <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
-                  </span>
-               </Button>
+               <GoogleLogin
+                  onSuccess={handleGoogleSuccess}
+                  onError={() => toast.error('Failed to login with Google')}
+               />
                <p className="text-sm text-gray-500 mt-3">
-                  {t('already-signup')}{' '}
+                  {t('already-signup')}
                   <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
                      {t("logIn")}
                   </a>

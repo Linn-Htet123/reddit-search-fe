@@ -16,6 +16,13 @@ export function useLogin() {
    });
 }
 
+export function useEducatorRegister() {
+   return useWrite<Response<TokenResponse>>({
+      url: '/auth/register/educator',
+      method: 'POST',
+   });
+}
+
 export function useLogout() {
    return useWrite<Response<{ message: string }>>({
       url: '/auth/logout',
@@ -30,5 +37,11 @@ export function useGetAuthMe(accessToken: string | null) {
          enabled: !!accessToken,
          queryKey: QUERY_KEYS.AUTH_ME,
       },
+   });
+}
+export function useGoogleLogin() {
+   return useWrite<Response<TokenResponse>>({
+      url: '/auth/google-login',
+      method: 'POST',
    });
 }
