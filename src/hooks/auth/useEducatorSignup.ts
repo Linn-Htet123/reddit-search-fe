@@ -21,7 +21,7 @@ export const useEducatorSignup = () => {
 
    const { mutate: login } = useGoogleLogin();
 
-   const googleLogin = (credentialResponse: CredentialResponse) => {
+   const googleEducatorLogin = (credentialResponse: CredentialResponse) => {
       if (!credentialResponse.credential) {
          console.error('No Google ID token found');
          return;
@@ -30,11 +30,13 @@ export const useEducatorSignup = () => {
       login(
          { credential: credentialResponse.credential, userType: ROLES.EDUCATOR },
          {
-            // onSuccess: (data) => {
-            //    // console.log('Logged in via Google:', data);
-            // },
+            onSuccess: () => {
+               toast.success('Logged in successfully with Google');
+            },
             onError: (error) => {
-               console.error('Google login failed:', error);
+               if (error instanceof AxiosError) {
+                  toast.error(error.response?.data.error.message || 'Log in failed.Please try again');
+               }
             },
          }
       );
@@ -56,5 +58,5 @@ export const useEducatorSignup = () => {
       });
    };
 
-   return { signupForm, onSignupSubmit,googleLogin };
+   return { signupForm, onSignupSubmit, googleEducatorLogin };
 };

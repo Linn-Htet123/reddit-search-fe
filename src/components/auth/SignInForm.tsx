@@ -3,7 +3,6 @@ import Register from '@/../public/assets/register-image.png';
 import Logo from '@/../public/assets/logo-white.png';
 import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
-import GoogleIcon from '@/../public/assets/google-icon.svg';
 import { Form } from '../ui/form';
 import { useSignIn } from '@/hooks/auth/useSignIn';
 import InputField from '../common/InputField';
@@ -43,23 +42,17 @@ export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void
                      type="password"
                   />
                   <div className="flex flex-row justify-between items-center gap-2">
-                     <CheckboxField control={form.control} name="rememberMe" label={t("remember-me")} />
+                     <CheckboxField control={form.control} name="rememberMe" label={t('remember-me')} />
                      <Link href="forgot-password" className="text-primary text-sm">
-                        {t("forgot-password")}?
+                        {t('forgot-password')}?
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
-                     {t("logIn")}
+                     {t('logIn')}
                   </Button>
                </form>
             </Form>
             <p className="text-base text-gray-600 text-center mb-2">or</p>
-            <Button type="button" variant="outline" className="w-full m-0">
-               {t('google-signup')}
-               <span>
-                  <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
-               </span>
-            </Button>
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
                <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">

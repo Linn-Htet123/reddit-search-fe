@@ -9,12 +9,26 @@ import { useTranslations } from 'next-intl';
 import { ROLES, RoleType } from '@/constants';
 import ButtonGroupField from '../common/ButtonGroupField';
 import Mask from '../ui/mask';
-// import { GoogleLogin } from '@react-oauth/google';
+import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
+import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
+import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
+// import GoogleIcon from '@/../public/assets/google-icon.svg';
+// import { Button } from '../ui/button';
+import { toast } from 'sonner';
 
 export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
-   
+   const { googleEducatorLogin } = useEducatorSignup();
+   const { googleLearnerSignup } = useLearnerSignup();
+
+   const handleGoogleSuccess = (response: CredentialResponse) => {
+      if (role === ROLES.LEARNER) {
+         googleLearnerSignup(response);
+      } else {
+         googleEducatorLogin(response);
+      }
+   };
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -53,20 +67,10 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                   {role === ROLES.LEARNER ? <LearnerSignupForm /> : <EducatorSignupForm />}
                </ButtonGroupField>
                <p className="text-base text-gray-600 text-center mb-2">or</p>
-               {/* <Button type="button" onClick={()=>login()} variant="outline" className="w-full m-0">
-                  {t('google-signup')}
-                  <span>
-                     <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
-                  </span>
-               </Button> */}
-               {/* <GoogleLogin
-                  onSuccess={(credentialResponse) => {
-                     console.log(credentialResponse);
-                  }}
-                  onError={() => {
-                     console.log('Login Failed');
-                  }}
-               /> */}
+               <GoogleLogin
+                  onSuccess={handleGoogleSuccess}
+                  onError={() => toast.error('Failed to login with Google')}
+               />
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}{' '}
                   <a onClick={onSwitchForm} className="text-primary cursor-pointer">
