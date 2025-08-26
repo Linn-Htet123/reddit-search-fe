@@ -5,7 +5,7 @@ export const SignupValidation = () => {
    const t = useTranslations();
    return z
       .object({
-         username: z.string().min(1, t('username-required')),
+         fullName: z.string().min(1, t('username-required')),
          email: z.string({ message: t('email-required') }).email({ message: t('email-invalid') }),
          password: z
             .string({ message: t('password-required') })

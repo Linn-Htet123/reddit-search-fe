@@ -1,4 +1,5 @@
 import ENV from '@/config/constants';
+import { Response, TokenResponse } from '@/interfaces/api';
 import useAuthStore from '@/stores/zustand/token.store';
 import axios from 'axios';
 
@@ -34,8 +35,8 @@ axiosApi.interceptors.response.use(
          originalRequest._retry = true;
 
          try {
-            const response = await axios.post(`${ENV.BASE_API_URL}/auth/refresh-token`, {}, { withCredentials: true });
-            const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data;
+            const response = await axios.post<Response<TokenResponse>>(`${ENV.BASE_API_URL}/auth/refresh-token`, {}, { withCredentials: true });
+            const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data.data;
             setTokens(newAccessToken, newRefreshToken);
             originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
             return axiosApi(originalRequest);
@@ -44,6 +45,7 @@ axiosApi.interceptors.response.use(
             return Promise.reject(refreshError);
          }
       }
+      return Promise.reject(error)
    }
 );
 

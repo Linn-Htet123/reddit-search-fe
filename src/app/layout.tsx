@@ -32,9 +32,9 @@ export default function RootLayout({
                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                   <AuthProvider>
                      <LogoStateProvider>{children}</LogoStateProvider>
+                     <Toaster expand richColors />
                   </AuthProvider>
                </ThemeProvider>
-               <Toaster />
             </ReactQueryProvider>
          </body>
       </html>

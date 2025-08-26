@@ -7,3 +7,10 @@ export function useLearnerRegister() {
       method: 'POST',
    });
 }
+
+export function useEducatorRegister() {
+   return useWrite<Response<TokenResponse>>({
+      url: '/auth/register/educator',
+      method: 'POST',
+   });
+}

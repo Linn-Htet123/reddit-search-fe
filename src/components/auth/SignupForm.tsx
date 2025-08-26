@@ -11,17 +11,10 @@ import { useTranslations } from 'next-intl';
 import { ROLES, RoleType } from '@/constants';
 import ButtonGroupField from '../common/ButtonGroupField';
 import Mask from '../ui/mask';
-import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
-import EmailVerfiy from '../common/EmailVerify';
 
 export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
-   const { isSignupSuccess } = useLearnerSignup();
-
-   if (isSignupSuccess) {
-      return <EmailVerfiy />;
-   }
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -69,7 +62,7 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                </Button>
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}{' '}
-                  <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
+                  <a onClick={onSwitchForm} className="text-primary cursor-pointer">
                      {t("logIn")}
                   </a>
                </p>

@@ -43,9 +43,9 @@ export default function SignInForm({ onSwitchForm }: { onSwitchForm?: () => void
                      type="password"
                   />
                   <div className="flex flex-row justify-between items-center gap-2">
-                     <CheckboxField control={form.control} name="rememberMe" label="Remember Me" />
+                     <CheckboxField control={form.control} name="rememberMe" label={t("remember-me")} />
                      <Link href="forgot-password" className="text-primary text-sm">
-                        Forgot password?
+                        {t("forgot-password")}?
                      </Link>
                   </div>
                   <Button type="submit" className="w-full mb-2">
