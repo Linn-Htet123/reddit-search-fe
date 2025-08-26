@@ -1,5 +1,6 @@
 import ENV from '@/config/constants';
-import useAuthStore from '@/stores/zustand/token.store';
+import useTokenStore from '@/stores/zustand/token.store';
+import useUserStore from '@/stores/zustand/user.store';
 import axios from 'axios';
 
 const axiosApi = axios.create({
@@ -13,7 +14,7 @@ const axiosApi = axios.create({
 
 axiosApi.interceptors.request.use(
    (config) => {
-      const { accessToken } = useAuthStore.getState();
+      const { accessToken } = useTokenStore.getState();
       if (accessToken) {
          config.headers.Authorization = `Bearer ${accessToken}`;
       }
@@ -25,25 +26,29 @@ axiosApi.interceptors.request.use(
 );
 
 axiosApi.interceptors.response.use(
-   (res) => res,
+   (res) => {
+      return res;
+   },
    async (error) => {
       const originalRequest = error.config;
-      const { refreshToken, setTokens, clearTokens } = useAuthStore.getState();
+      const { setTokens, clearTokens } = useTokenStore.getState();
+      const { clearUser } = useUserStore.getState();
 
-      if (error.response && error.response.status === 401 && refreshToken && !originalRequest._retry) {
+      if (error.response && error.response.status === 401 && !originalRequest._retry) {
          originalRequest._retry = true;
-
          try {
-            const response = await axios.post(`${ENV.BASE_API_URL}/auth/refresh-token`, {}, { withCredentials: true });
+            const response = await axios.post(`${ENV.BASE_API_URL}/auth/refresh-token`, {});
             const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data;
             setTokens(newAccessToken, newRefreshToken);
             originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
             return axiosApi(originalRequest);
          } catch (refreshError) {
             clearTokens();
+            clearUser();
             return Promise.reject(refreshError);
          }
       }
+      return Promise.reject(error);
    }
 );
 

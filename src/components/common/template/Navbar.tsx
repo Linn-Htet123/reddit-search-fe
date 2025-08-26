@@ -11,10 +11,11 @@ import MobileSearch from '@/components/navbar/MobileSearch';
 import Actions from '@/components/navbar/Actions';
 import Search from '@/components/navbar/Search';
 import { useTranslations } from 'next-intl';
+import useUserStore from '@/stores/zustand/user.store';
 
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-   const isUserLoggedIn = false;
+   const { isAuthenticated } = useUserStore();
    const {logo} = logoStore();
    const t = useTranslations();
 
@@ -41,7 +42,7 @@ export default function Navbar() {
                </div>
 
                <div className="flex items-center gap-1 md:gap-3">
-                  <Actions isUserLoggedIn={isUserLoggedIn} setMobileSearchOpen={setMobileSearchOpen} />
+                  <Actions isUserLoggedIn={isAuthenticated} setMobileSearchOpen={setMobileSearchOpen} />
                </div>
             </div>
          </div>
