@@ -7,7 +7,7 @@
     "age": "အသက်",
     "learrning-interests": "သင်ယူမှုစိတ်ဝင်စားမှုများ",
     "learning-interests-description": "သင်အား စိတ်လှုပ်ရှားစေသော အရာများကို ပြောပြပါ!",
-    "personal-info-step-title": "ပုဂ္ဂိုလ်ရေးအချက်အလက်များ",
+    "personal-info-step-title": "ပုဂ္ဂိုလ်ရေးအချက်အလက်",
     "personal-info-step-description": "ကျွန်ုပ်တို့ကို သင်၏ ပညာရေးအရည်အချင်းနှင့် လိင်အကြောင်း ပြောပြပါ။",
     "focus-area-step-title": "အာရုံစိုက်ရန် နေရာများ",
     "focus-area-step-description": "သင်၏ စိတ်ဝင်စားမှုများနှင့် ကိုက်ညီသော အကြောင်းအရာများကို ပြသပေးပါမည်။",
@@ -16,6 +16,9 @@
     "interests": "စိတ်ဝင်စားမှုများ",
     "interests-description": "တစ်ခု သို့မဟုတ် အများအပြား စိတ်ဝင်စားမှုများကို ရွေးချယ်ပါ - နောက်ပိုင်းတွင် ဤအချက်ကို ပြင်ဆင်နိုင်သည်။",
     "clear-all": "အားလုံးကို ရှင်းလင်းပါ",
+    "please-select-one-interest": "ကျေးဇူးပြု၍ အနည်းဆုံး စိတ်ဝင်စားမှုတစ်ခုကို ရွေးချယ်ပါ",
+    "choose-your-avatar": "Choose your avatar",
+    "choose-your-avatar-description": "Choose how you want to appear on our platform.",
     "validation": {
         "age": {
             "min": "အသက် {min} နှစ် အနည်းဆုံးရှိရမည်",

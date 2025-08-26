@@ -77,11 +77,11 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                      setDialogOpen(true);
                   }}
                >
-                  {t('signIn')}
+                  {t('signin')}
                </Button>
                <DialogBox
                   isHideHeader
-                  className="lg:max-w-[70%] xl:max-w-[55%] md:max-w-[90%] p-0 max-w-[88%]"
+                  className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
                   isOpen={dialogOpen}
                   onOpenChange={() => {
                      setDialogOpen(!dialogOpen);

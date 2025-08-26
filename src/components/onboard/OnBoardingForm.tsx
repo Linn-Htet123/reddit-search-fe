@@ -3,8 +3,8 @@ import Image from 'next/image';
 import Logo from '@/../public/assets/logo-white.png';
 import { Stepper } from '../ui/stepper';
 import Mask from '../ui/mask';
-import FocusAreaOnBoard from './FocusAreaOnBoard';
 import { useGetOnBoardSteps } from '@/constants/onboard';
+import BuildProfileOnBoard from './BuildProfileOnBoard';
 
 export default function OnBoardingForm() {
    const ONBOARD_STEPS = useGetOnBoardSteps();
@@ -21,7 +21,7 @@ export default function OnBoardingForm() {
             </div>
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-5 lg:py-10 overflow-y-auto h-full">
-            <FocusAreaOnBoard />
+            <BuildProfileOnBoard />
          </div>
       </div>
    );

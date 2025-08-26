@@ -1,9 +1,12 @@
 import { useTranslations } from 'next-intl';
 import { TagInputs } from '../common/TagInputs';
 import { Button } from '../ui/button';
+import { useState } from 'react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 const FocusAreaOnBoard = () => {
    const t = useTranslations();
+   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
    // this will be replaced by API data in the future
    const INTERESTS = {
       // --- MVP Focus: Grade 10 Matriculation Exam (In English) ---
@@ -138,7 +141,7 @@ const FocusAreaOnBoard = () => {
    };
 
    const handleSelectionChange = (selected: string[]) => {
-      console.log('Selected Tags:', selected);
+      setSelectedInterests(selected);
    };
 
    return (
@@ -152,12 +155,32 @@ const FocusAreaOnBoard = () => {
             {/* <h1 className="text-2xl text-center md:text-left font-bold mb-3">{t('interests')}</h1>
             <p className="text-gray-600 mb-5 lg:mb-7 text-sm text-center md:text-left">{t('interests-description')}</p> */}
 
-            <div className="px-3 h-90 overflow-y-scroll scrollbar-hide">
+            <div className="px-3 h-90 overflow-y-scroll">
                <TagInputs tags={INTERESTS} onChange={handleSelectionChange} />
             </div>
+
             <div className="flex justify-end gap-2 mt-8">
                <Button variant="outline">Back</Button>
-               <Button type="submit">Next</Button>
+
+               <TooltipProvider>
+                  <Tooltip>
+                     <TooltipTrigger asChild>
+                        <span className={selectedInterests.length === 0 ? 'cursor-not-allowed' : ''}>
+                           <Button
+                              type="submit"
+                              disabled={selectedInterests.length === 0}
+                              className={selectedInterests.length === 0 ? 'pointer-events-none' : ''}
+                           >
+                              Next
+                           </Button>
+                        </span>
+                     </TooltipTrigger>
+
+                     {selectedInterests.length === 0 && (
+                        <TooltipContent>{t('please-select-one-interest')}</TooltipContent>
+                     )}
+                  </Tooltip>
+               </TooltipProvider>
             </div>
          </div>
       </div>
