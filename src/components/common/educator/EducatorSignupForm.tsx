@@ -10,6 +10,7 @@ export default function EducatorSignupForm() {
 
    const options = [{ value: 'checkedAgree', label: t('agree-terms') }];
    const { signupForm: form, onSignupSubmit: onSubmit } = useEducatorSignup();
+
    return (
       <Form {...form}>
          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 ">

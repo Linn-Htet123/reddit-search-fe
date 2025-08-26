@@ -2,8 +2,6 @@ import Register from '@/../public/assets/register-image.png';
 import Image from 'next/image';
 import Logo from '@/../public/assets/logo-white.png';
 import { BookOpen, GraduationCap } from 'lucide-react';
-import { Button } from '../ui/button';
-import GoogleIcon from '@/../public/assets/google-icon.svg';
 import LearnerSignupForm from '../common/learner/LearnerSignupForm';
 import EducatorSignupForm from '../common/educator/EducatorSignupForm';
 import { useState } from 'react';
@@ -11,10 +9,12 @@ import { useTranslations } from 'next-intl';
 import { ROLES, RoleType } from '@/constants';
 import ButtonGroupField from '../common/ButtonGroupField';
 import Mask from '../ui/mask';
+// import { GoogleLogin } from '@react-oauth/google';
 
 export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void }) {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
+   
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -52,18 +52,25 @@ export default function SignupForm({ onSwitchForm }: { onSwitchForm?: () => void
                >
                   {role === ROLES.LEARNER ? <LearnerSignupForm /> : <EducatorSignupForm />}
                </ButtonGroupField>
-
                <p className="text-base text-gray-600 text-center mb-2">or</p>
-               <Button type="button" variant="outline" className="w-full m-0">
+               {/* <Button type="button" onClick={()=>login()} variant="outline" className="w-full m-0">
                   {t('google-signup')}
                   <span>
                      <Image src={GoogleIcon} width={20} height={20} alt="Google icon" />
                   </span>
-               </Button>
+               </Button> */}
+               {/* <GoogleLogin
+                  onSuccess={(credentialResponse) => {
+                     console.log(credentialResponse);
+                  }}
+                  onError={() => {
+                     console.log('Login Failed');
+                  }}
+               /> */}
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}{' '}
                   <a onClick={onSwitchForm} className="text-primary cursor-pointer">
-                     {t("logIn")}
+                     {t('logIn')}
                   </a>
                </p>
             </div>

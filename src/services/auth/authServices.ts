@@ -14,3 +14,10 @@ export function useEducatorRegister() {
       method: 'POST',
    });
 }
+
+export function useGoogleLogin() {
+   return useWrite<Response<TokenResponse>>({
+      url: '/auth/google-login',
+      method: 'POST',
+   });
+}
