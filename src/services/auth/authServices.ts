@@ -1,4 +1,4 @@
-import { Response, TokenResponse } from '@/interfaces/api';
+import { MessageResponse, Response, TokenResponse } from '@/interfaces/api';
 import { useWrite } from '@/lib/reactQuery';
 
 export function useLearnerRegister() {
@@ -18,6 +18,13 @@ export function useEducatorRegister() {
 export function useGoogleLogin() {
    return useWrite<Response<TokenResponse>>({
       url: '/auth/google-login',
+      method: 'POST',
+   });
+}
+
+export function useVerifyEmail() {
+   return useWrite<Response<MessageResponse>>({
+      url: '/auth/verify-email',
       method: 'POST',
    });
 }

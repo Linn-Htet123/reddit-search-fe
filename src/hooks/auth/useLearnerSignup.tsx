@@ -4,9 +4,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useGoogleLogin, useLearnerRegister } from '@/services/auth/authServices';
 import { toast } from 'sonner';
 import { AxiosError } from 'axios';
-import { useDialogStore } from '@/stores/zustand/dialog.store';
 import { CredentialResponse } from '@react-oauth/google';
 import { ROLES } from '@/constants';
+import { useVerifyEmail } from './useVerifyEmail';
 
 export const useLearnerSignup = () => {
    const signupForm = useForm<SignupType>({
@@ -20,6 +20,8 @@ export const useLearnerSignup = () => {
    });
 
    const { mutate: login } = useGoogleLogin();
+   const { verifyEmail } = useVerifyEmail();
+
    const googleLearnerSignup = (credentialResponse: CredentialResponse) => {
       if (!credentialResponse.credential) {
          console.error('No Google ID token found');
@@ -31,11 +33,11 @@ export const useLearnerSignup = () => {
          {
             onSuccess: () => {
                toast.success('Logged in successfully with Google');
-               switchDialog('on-boarding');
+               verifyEmail();
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
-                  toast.error(error.response?.data.error.message || 'Log in failed.Please try again');
+                  toast.error(error.response?.data.error.message || 'Failed to log in with Google.Please try again');
                }
             },
          }
@@ -43,12 +45,11 @@ export const useLearnerSignup = () => {
    };
 
    const { mutate: register } = useLearnerRegister();
-   const { switchDialog } = useDialogStore();
    const onSignupSubmit = (data: SignupType) => {
       register(data, {
-         onSuccess: async () => {
+         onSuccess: () => {
             toast.success('Registered successfully');
-            switchDialog('on-boarding');
+            verifyEmail();
          },
          onError: (error) => {
             if (error instanceof AxiosError) {

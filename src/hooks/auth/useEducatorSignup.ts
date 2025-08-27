@@ -2,11 +2,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SignupType, SignupValidation } from '@/validations/educator/signup';
 import { useEducatorRegister, useGoogleLogin } from '@/services/auth/authServices';
-import { useDialogStore } from '@/stores/zustand/dialog.store';
 import { toast } from 'sonner';
 import { AxiosError } from 'axios';
 import { CredentialResponse } from '@react-oauth/google';
 import { ROLES } from '@/constants';
+import { useVerifyEmail } from './useVerifyEmail';
 
 export const useEducatorSignup = () => {
    const signupForm = useForm<SignupType>({
@@ -20,6 +20,7 @@ export const useEducatorSignup = () => {
    });
 
    const { mutate: login } = useGoogleLogin();
+   const { verifyEmail } = useVerifyEmail();
 
    const googleEducatorLogin = (credentialResponse: CredentialResponse) => {
       if (!credentialResponse.credential) {
@@ -32,7 +33,7 @@ export const useEducatorSignup = () => {
          {
             onSuccess: () => {
                toast.success('Logged in successfully with Google');
-               switchDialog('on-boarding');
+               verifyEmail();
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
@@ -44,12 +45,11 @@ export const useEducatorSignup = () => {
    };
 
    const { mutate: register } = useEducatorRegister();
-   const { switchDialog } = useDialogStore();
    const onSignupSubmit = (data: SignupType) => {
       register(data, {
          onSuccess: async () => {
             toast.success('Registered successfully');
-            switchDialog('on-boarding');
+            verifyEmail();
          },
          onError: (error) => {
             if (error instanceof AxiosError) {

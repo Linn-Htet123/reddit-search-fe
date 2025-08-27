@@ -4,7 +4,7 @@ import { Mail } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Form } from '../ui/form';
 import OTPInputField from './OTPInputField';
-import { useEmailVerify } from '@/hooks/auth/useEmailVerify';
+import { useEmailVerify } from '@/hooks/auth/useConfirmEmail';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
