@@ -40,7 +40,7 @@ export const useSignIn = () => {
       if (isSuccess && user.data && !isAuthenticated && !currentStoredUser) {
          setUser(user.data);
          setIsAuthenticated(true);
-         toast.success('Login successfully.');
+         toast.success('Login successful.');
       }
    }, [user, accessToken]);
 
