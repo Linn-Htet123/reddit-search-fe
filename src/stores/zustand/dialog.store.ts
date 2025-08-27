@@ -16,5 +16,5 @@ export const useDialogStore = create<DialogState>((set) => ({
    component: null,
    openDialog: (component) => set({ isOpen: true, component }),
    closeDialog: () => set({ isOpen: false, component: null }),
-   switchDialog: (component) => set({ component }), // keep open, just switch
+   switchDialog: (component) => set({ component, isOpen: true }),
 }));

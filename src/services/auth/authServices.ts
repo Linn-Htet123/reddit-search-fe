@@ -35,7 +35,7 @@ export function useGetAuthMe(accessToken: string | null) {
       url: '/users/me',
       options: {
          enabled: !!accessToken,
-         queryKey: QUERY_KEYS.AUTH_ME,
+         queryKey: QUERY_KEYS.AUTH_ME(accessToken ?? ''),
       },
    });
 }

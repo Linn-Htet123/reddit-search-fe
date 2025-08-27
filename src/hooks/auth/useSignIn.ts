@@ -7,11 +7,13 @@ import { AxiosError } from 'axios';
 import useUserStore from '@/stores/zustand/user.store';
 import useTokenStore from '@/stores/zustand/token.store';
 import { useEffect } from 'react';
+import { useDialogStore } from '@/stores';
 
 export const useSignIn = () => {
    const { setUser, setIsAuthenticated, isAuthenticated, user: currentStoredUser } = useUserStore();
    const { accessToken, setTokens } = useTokenStore();
    const { data: user, isSuccess } = useGetAuthMe(accessToken);
+   const { switchDialog } = useDialogStore();
    const signInForm = useForm<SignInType>({
       resolver: zodResolver(SignInValidation()),
       defaultValues: {
@@ -24,7 +26,7 @@ export const useSignIn = () => {
 
    const onSignInSubmit = (data: SignInType) => {
       login(data, {
-         onSuccess: async (data) => {
+         onSuccess: (data) => {
             setTokens(data.data.accessToken, data.data.refreshToken);
          },
          onError: (error) => {
@@ -40,6 +42,7 @@ export const useSignIn = () => {
       if (isSuccess && user.data && !isAuthenticated && !currentStoredUser) {
          setUser(user.data);
          setIsAuthenticated(true);
+         switchDialog('on-boarding');
          toast.success('Login successful.');
       }
    }, [user, accessToken]);

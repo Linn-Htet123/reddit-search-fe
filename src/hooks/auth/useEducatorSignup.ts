@@ -12,9 +12,9 @@ import useUserStore from '@/stores/zustand/user.store';
 import { useEffect } from 'react';
 
 export const useEducatorSignup = () => {
-   const { setUser, setIsAuthenticated } = useUserStore();
+   const { setUser, setIsAuthenticated, isAuthenticated, user: currentStoredUser } = useUserStore();
    const { setTokens, accessToken } = useTokenStore();
-   const { data: currentUser } = useGetAuthMe(accessToken);
+   const { data: currentUser, isSuccess } = useGetAuthMe(accessToken);
    const { switchDialog } = useDialogStore();
 
    const signupForm = useForm<SignupType>({
@@ -39,12 +39,11 @@ export const useEducatorSignup = () => {
          {
             onSuccess: (res) => {
                setTokens(res.data.accessToken, res.data.refreshToken);
-               switchDialog('on-boarding');
                toast.success('Logged in successfully with Google');
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
-                  toast.error(error.response?.data.error.message || 'Log in failed. Please try again');
+                  toast.error(error.response?.data.error.message || 'Log in failed with Google. Please try again');
                }
             },
          }
@@ -55,14 +54,8 @@ export const useEducatorSignup = () => {
    const onSignupSubmit = (data: SignupType) => {
       register(data, {
          onSuccess: (res) => {
-            try {
-               setTokens(res.data.accessToken, res.data.refreshToken);
-               switchDialog('on-boarding');
-               toast.success('Registration successful.');
-            } catch (err) {
-               console.error(err);
-               toast.error('Something went wrong while completing signup.');
-            }
+            setTokens(res.data.accessToken, res.data.refreshToken);
+            toast.success('Registration successful.');
          },
          onError: (error) => {
             if (error instanceof AxiosError) {
@@ -73,11 +66,13 @@ export const useEducatorSignup = () => {
    };
 
    useEffect(() => {
-      if (currentUser) {
+      if (!accessToken) return;
+      if (isSuccess && currentUser.data && !isAuthenticated && !currentStoredUser) {
          setUser(currentUser.data);
          setIsAuthenticated(true);
+         switchDialog('email-verify');
       }
-   }, [accessToken, currentUser]);
+   }, [accessToken, currentUser, isAuthenticated, currentStoredUser]);
 
    return { signupForm, onSignupSubmit, googleEducatorLogin, isRegisterLoading };
 };

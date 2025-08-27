@@ -16,9 +16,10 @@ const useUserStore = create<AuthUserState>()(
          user: null,
          isAuthenticated: false,
          setUser: (userData) => set({ user: userData }),
-         setIsAuthenticated: (isAuthenticated) => set({ isAuthenticated }),
+         setIsAuthenticated: (isAuthenticated) => set((state) => ({ ...state, isAuthenticated })),
          clearUser: () => {
             set({ user: null, isAuthenticated: false });
+            useUserStore.persist.clearStorage();
          },
       }),
       {

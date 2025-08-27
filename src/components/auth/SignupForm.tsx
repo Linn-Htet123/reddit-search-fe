@@ -12,13 +12,13 @@ import Mask from '../ui/mask';
 import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
-// import GoogleIcon from '@/../public/assets/google-icon.svg';
-// import { Button } from '../ui/button';
 import { toast } from 'sonner';
+import { useDialogStore } from '@/stores';
 
-export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
+export default function SignupForm() {
    const t = useTranslations();
    const [role, setRole] = useState<RoleType>(ROLES.LEARNER);
+   const { switchDialog } = useDialogStore();
    const { googleEducatorLogin } = useEducatorSignup();
    const { googleLearnerSignup } = useLearnerSignup();
 
@@ -28,6 +28,10 @@ export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
       } else {
          googleEducatorLogin(response);
       }
+   };
+
+   const handleClickLogin = () => {
+      switchDialog('signin');
    };
 
    return (
@@ -73,7 +77,7 @@ export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                />
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}
-                  <a onClick={onSwitchForm} className="text-blue-600 hover:underline cursor-pointer">
+                  <a onClick={handleClickLogin} className="text-blue-600 hover:underline cursor-pointer">
                      {t('logIn')}
                   </a>
                </p>

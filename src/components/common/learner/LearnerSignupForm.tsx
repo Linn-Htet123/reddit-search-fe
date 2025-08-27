@@ -4,12 +4,13 @@ import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
 import InputField from '../form/InputField';
 import { CheckboxGroupField } from '../form/CheckboxGroupField';
+import { Spinner } from '@/components/ui/shadcn-io/spinner';
 
 export default function LearnerSignupForm() {
    const t = useTranslations();
 
    const options = [{ value: 'checkedAgree', label: t('agree-terms') }];
-   const { signupForm: form, onSignupSubmit: onSubmit } = useLearnerSignup();
+   const { signupForm: form, onSignupSubmit: onSubmit, isRegisteringLoading } = useLearnerSignup();
 
    return (
       <Form {...form}>
@@ -29,8 +30,8 @@ export default function LearnerSignupForm() {
                type="password"
             />
             <CheckboxGroupField control={form.control} name="checkedAgree" options={options} />
-            <Button type="submit" className="w-full mb-2">
-               {t('signup')}
+            <Button type="submit" className="w-full mb-2" disabled={isRegisteringLoading}>
+               {isRegisteringLoading ? <Spinner /> : t('signup')}
             </Button>
          </form>
       </Form>
