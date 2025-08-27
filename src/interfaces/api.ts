@@ -19,3 +19,11 @@ export interface TokenResponse {
 export interface MessageResponse {
    message: string;
 }
+export interface AuthUser {
+   id: number;
+   username: string;
+   email: string;
+   isEmailVerified: boolean;
+   isBanned: boolean;
+   hasCompletedOnboarding: boolean;
+}
