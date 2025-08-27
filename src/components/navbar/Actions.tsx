@@ -19,13 +19,10 @@ type ActionsProps = {
    setMobileSearchOpen: (open: boolean) => void;
 };
 
-// type DialogComponentType = 'signup' | 'signin' | 'email-verify';
 
 const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
-   // const [dialogOpen, setDialogOpen] = useState(false);
-   // const [dialogComponent, setDialogComponent] = useState<DialogComponentType>();
    const t = useTranslations();
-   const { isOpen, component, openDialog, closeDialog, switchDialog } = useDialogStore();
+   const { isOpen, component, openDialog, switchDialog, toggleDialog } = useDialogStore();
 
    let componentToShow = null;
    switch (component) {
@@ -79,15 +76,15 @@ const Actions = ({ isUserLoggedIn, setMobileSearchOpen }: ActionsProps) => {
                >
                   {t('logIn')}
                </Button>
-               <DialogBox
-                  isHideHeader
-                  className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
-                  isOpen={isOpen}
-                  onOpenChange={closeDialog}
-                  component={componentToShow}
-               />
             </>
          )}
+         <DialogBox
+            isHideHeader
+            className="lg:max-w-[90%] xl:max-w-[64%] md:max-w-[90%] p-0 max-w-[90%]"
+            isOpen={isOpen}
+            onOpenChange={toggleDialog}
+            component={componentToShow}
+         />
          <LanguageSwitcher />
       </>
    );

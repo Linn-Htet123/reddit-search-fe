@@ -46,9 +46,16 @@ export function useGoogleLogin() {
    });
 }
 
-export function useVerifyEmail() {
+export function useSentVerifyEmail() {
    return useWrite<Response<MessageResponse>>({
       url: '/auth/verify-email',
+      method: 'POST',
+   });
+}
+
+export function useConfirmEmail() {
+   return useWrite<Response<MessageResponse>>({
+      url: '/auth/confirm-email',
       method: 'POST',
    });
 }

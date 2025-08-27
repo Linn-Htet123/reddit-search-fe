@@ -1,14 +1,22 @@
 import { SignupType, SignupValidation } from '@/validations/learner/signup';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useGoogleLogin, useLearnerRegister } from '@/services/auth/authServices';
+import { useGoogleLogin, useLearnerRegister, useGetAuthMe, useSentVerifyEmail } from '@/services/auth/authServices';
 import { toast } from 'sonner';
 import { AxiosError } from 'axios';
 import { CredentialResponse } from '@react-oauth/google';
 import { ROLES } from '@/constants';
-import { useVerifyEmail } from './useVerifyEmail';
+import useTokenStore from '@/stores/zustand/token.store';
+import useUserStore from '@/stores/zustand/user.store';
+import { useEffect } from 'react';
+import { useDialogStore } from '@/stores';
 
 export const useLearnerSignup = () => {
+   const { setUser, setIsAuthenticated } = useUserStore();
+   const { setTokens, accessToken } = useTokenStore();
+   const { data: currentUser } = useGetAuthMe(accessToken);
+   const { switchDialog } = useDialogStore();
+
    const signupForm = useForm<SignupType>({
       resolver: zodResolver(SignupValidation()),
       defaultValues: {
@@ -19,8 +27,7 @@ export const useLearnerSignup = () => {
       },
    });
 
-   const { mutate: login } = useGoogleLogin();
-   const { verifyEmail } = useVerifyEmail();
+   const { mutate: googleLogin } = useGoogleLogin();
 
    const googleLearnerSignup = (credentialResponse: CredentialResponse) => {
       if (!credentialResponse.credential) {
@@ -28,12 +35,13 @@ export const useLearnerSignup = () => {
          return;
       }
 
-      login(
+      googleLogin(
          { credential: credentialResponse.credential, userType: ROLES.LEARNER },
          {
-            onSuccess: () => {
+            onSuccess: (res) => {
+               setTokens(res.data.accessToken, res.data.refreshToken);
                toast.success('Logged in successfully with Google');
-               verifyEmail();
+               switchDialog('on-boarding');
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
@@ -44,12 +52,23 @@ export const useLearnerSignup = () => {
       );
    };
 
-   const { mutate: register } = useLearnerRegister();
+   const { mutate: register, isPending: isRegisterLoading } = useLearnerRegister();
+   const { mutateAsync: sentVerifyEmail } = useSentVerifyEmail();
+
    const onSignupSubmit = (data: SignupType) => {
       register(data, {
-         onSuccess: () => {
-            toast.success('Registered successfully');
-            verifyEmail();
+         onSuccess: async (res) => {
+            try {
+               setTokens(res.data.accessToken, res.data.refreshToken);
+               toast.success('Registration successful.');
+               await sentVerifyEmail(null).then(() => {
+                  toast.success('OTP code has been sent');
+                  switchDialog('email-verify');
+               });
+            } catch (err) {
+               console.error(err);
+               toast.error('Something went wrong while completing signup.');
+            }
          },
          onError: (error) => {
             if (error instanceof AxiosError) {
@@ -59,5 +78,13 @@ export const useLearnerSignup = () => {
       });
    };
 
-   return { signupForm, onSignupSubmit, googleLearnerSignup };
+   useEffect(() => {
+      if (!accessToken) return;
+      if (currentUser) {
+         setUser(currentUser.data);
+         setIsAuthenticated(true);
+      }
+   }, [accessToken, currentUser]);
+
+   return { signupForm, onSignupSubmit, googleLearnerSignup, isRegisterLoading };
 };

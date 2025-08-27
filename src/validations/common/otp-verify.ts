@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const OTPVerifyForm = () => {
    const t = useTranslations();
    return z.object({
-      pin: z.string().min(6, { message: t('otp-error') }),
+      otp: z.string().min(6, { message: t('otp-error') }),
    });
 };
 
