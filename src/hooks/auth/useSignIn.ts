@@ -54,7 +54,7 @@ export const useSignIn = () => {
 
    const onSignInSubmit = (data: SignInType) => {
       login(data, {
-         onSuccess: async (data) => {
+         onSuccess: (data) => {
             setTokens(data.data.accessToken, data.data.refreshToken);
          },
          onError: (error) => {
@@ -70,6 +70,7 @@ export const useSignIn = () => {
       if (isSuccess && user.data && !isAuthenticated && !currentStoredUser) {
          setUser(user.data);
          setIsAuthenticated(true);
+         switchDialog('on-boarding');
          toast.success('Login successful.');
       }
    }, [user, accessToken]);

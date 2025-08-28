@@ -28,6 +28,7 @@ const useTokenStore = create<TokenState>()(
                accessToken: null,
                refreshToken: null,
             });
+            useTokenStore.persist.clearStorage();
          },
       }),
       {

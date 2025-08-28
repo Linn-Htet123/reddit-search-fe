@@ -12,9 +12,9 @@ import useUserStore from '@/stores/zustand/user.store';
 import { useEffect } from 'react';
 
 export const useEducatorSignup = () => {
-   const { setUser, setIsAuthenticated } = useUserStore();
+   const { setUser, setIsAuthenticated, isAuthenticated, user: currentStoredUser } = useUserStore();
    const { setTokens, accessToken } = useTokenStore();
-   const { data: currentUser } = useGetAuthMe(accessToken);
+   const { data: currentUser, isSuccess } = useGetAuthMe(accessToken);
    const { switchDialog } = useDialogStore();
 
    const signupForm = useForm<SignupType>({
@@ -80,11 +80,12 @@ export const useEducatorSignup = () => {
 
    useEffect(() => {
       if (!accessToken) return;
-      if (currentUser) {
+      if (isSuccess && currentUser.data && !isAuthenticated && !currentStoredUser) {
          setUser(currentUser.data);
          setIsAuthenticated(true);
+         switchDialog('email-verify');
       }
-   }, [accessToken, currentUser]);
+   }, [accessToken, currentUser, isAuthenticated, currentStoredUser]);
 
    return { signupForm, onSignupSubmit, googleEducatorLogin, isRegisterLoading };
 };

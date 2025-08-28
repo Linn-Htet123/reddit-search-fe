@@ -12,12 +12,17 @@ import Mask from '../ui/mask';
 import { Spinner } from '../ui/shadcn-io/spinner';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { toast } from 'sonner';
+import { useDialogStore } from '@/stores/zustand/dialog.store';
 
-export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
+export default function SignInForm() {
    const t = useTranslations();
-   const { signInForm: form, onSignInSubmit: onSubmit, isLoginLoading, googleSignIn } = useSignIn();
    const handleGoogleSuccess = (response: CredentialResponse) => {
       googleSignIn(response);
+   };
+   const { switchDialog } = useDialogStore();
+   const { signInForm: form, onSignInSubmit: onSubmit, isLoginLoading, googleSignIn } = useSignIn();
+   const handleOnClickSignup = () => {
+      switchDialog('signup');
    };
 
    return (
@@ -66,7 +71,7 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
             />
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
-               <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
+               <a onClick={handleOnClickSignup} className="text-primary font-semibold cursor-pointer">
                   {t('signup')}
                </a>
             </p>
