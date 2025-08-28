@@ -12,8 +12,6 @@ import Mask from '../ui/mask';
 import { useEducatorSignup } from '@/hooks/auth/useEducatorSignup';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { useLearnerSignup } from '@/hooks/auth/useLearnerSignup';
-// import GoogleIcon from '@/../public/assets/google-icon.svg';
-// import { Button } from '../ui/button';
 import { toast } from 'sonner';
 
 export default function SignupForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {

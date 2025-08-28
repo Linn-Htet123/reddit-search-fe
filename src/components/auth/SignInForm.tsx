@@ -10,10 +10,15 @@ import { CheckboxField } from '../common/form/CheckboxField';
 import Link from 'next/link';
 import Mask from '../ui/mask';
 import { Spinner } from '../ui/shadcn-io/spinner';
+import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
+import { toast } from 'sonner';
 
 export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
    const t = useTranslations();
-   const { signInForm: form, onSignInSubmit: onSubmit, isLoginLoading } = useSignIn();
+   const { signInForm: form, onSignInSubmit: onSubmit, isLoginLoading, googleSignIn } = useSignIn();
+   const handleGoogleSuccess = (response: CredentialResponse) => {
+      googleSignIn(response);
+   };
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -53,8 +58,12 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                   </Button>
                </form>
             </Form>
-            {/* <p className="text-base text-gray-600 text-center mb-2">or</p> */}
-            {/* <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => toast.error('Failed to login with Google')} /> */}
+            <p className="text-base text-gray-600 text-center mb-2">or</p>
+            <GoogleLogin
+               onSuccess={handleGoogleSuccess}
+               onError={() => toast.error('Failed to login with Google')}
+               text="continue_with"
+            />
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
                <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
