@@ -15,3 +15,12 @@ export interface TokenResponse {
    accessToken: string;
    refreshToken: string;
 }
+
+export interface AuthUser {
+   id: number;
+   username: string;
+   email: string;
+   isEmailVerified: boolean;
+   isBanned: boolean;
+   hasCompletedOnboarding: boolean;
+}

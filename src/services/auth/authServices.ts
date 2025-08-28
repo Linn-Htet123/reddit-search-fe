@@ -1,9 +1,17 @@
-import { Response, TokenResponse } from '@/interfaces/api';
-import { useWrite } from '@/lib/reactQuery';
+import { AuthUser, Response, TokenResponse } from '@/interfaces/api';
+import { useRead, useWrite } from '@/lib/reactQuery';
+import { QUERY_KEYS } from './queryKeys';
 
 export function useLearnerRegister() {
    return useWrite<Response<TokenResponse>>({
       url: '/auth/register/learner',
+      method: 'POST',
+   });
+}
+
+export function useLogin() {
+   return useWrite<Response<TokenResponse>>({
+      url: '/auth/login',
       method: 'POST',
    });
 }
@@ -15,6 +23,22 @@ export function useEducatorRegister() {
    });
 }
 
+export function useLogout() {
+   return useWrite<Response<{ message: string }>>({
+      url: '/auth/logout',
+      method: 'POST',
+   });
+}
+
+export function useGetAuthMe(accessToken: string | null) {
+   return useRead<Response<AuthUser>>({
+      url: '/users/me',
+      options: {
+         enabled: !!accessToken,
+         queryKey: QUERY_KEYS.AUTH_ME(accessToken ?? ''),
+      },
+   });
+}
 export function useGoogleLogin() {
    return useWrite<Response<TokenResponse>>({
       url: '/auth/google-login',

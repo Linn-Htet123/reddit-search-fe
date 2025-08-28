@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
    DropdownMenu,
    DropdownMenuContent,
@@ -6,13 +6,17 @@ import {
    DropdownMenuLabel,
    DropdownMenuSeparator,
    DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-import { Button } from "../ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { LogOut, Settings, User, UserCircle } from "lucide-react";
-import SwitchWithThemeAnimation from "../ui/switch-07";
+} from '../ui/dropdown-menu';
+import { Button } from '../ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { LogOut, Settings, User, UserCircle } from 'lucide-react';
+import SwitchWithThemeAnimation from '../ui/switch-07';
+import useUserStore from '@/stores/zustand/user.store';
+import { useLogout } from '@/hooks/auth/useLogout';
 
 const Profile = () => {
+   const { user } = useUserStore();
+   const { logout } = useLogout();
    return (
       <DropdownMenu>
          <DropdownMenuTrigger asChild>
@@ -33,19 +37,19 @@ const Profile = () => {
                      <AvatarFallback>CN</AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col space-y-1">
-                     <p className="text-sm font-medium leading-none">Your Name</p>
-                     <p className="text-xs leading-none text-muted-foreground">your.email@example.com</p>
+                     <p className="text-sm font-medium leading-none">{user?.username}</p>
+                     <p className="text-xs leading-none text-muted-foreground">{user?.email}</p>
                   </div>
                </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer">
                <div className="flex items-center gap-3">
                   <UserCircle />
                   <p>Profile</p>
                </div>
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer">
                <div className="flex items-center gap-3">
                   <Settings />
                   <p>Setting</p>
@@ -59,8 +63,13 @@ const Profile = () => {
                </div>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-               <div className="flex items-center gap-3 text-red-500">
+            <DropdownMenuItem
+               className="cursor-pointer"
+               onClick={() => {
+                  logout();
+               }}
+            >
+               <div className="flex text-destructive items-center gap-3 cursor-pointer">
                   <LogOut color="red" />
                   <p>Logout</p>
                </div>

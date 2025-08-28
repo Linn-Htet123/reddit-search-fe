@@ -9,10 +9,16 @@ import InputField from '../common/form/InputField';
 import { CheckboxField } from '../common/form/CheckboxField';
 import Link from 'next/link';
 import Mask from '../ui/mask';
+import { Spinner } from '../ui/shadcn-io/spinner';
+import { useDialogStore } from '@/stores/zustand/dialog.store';
 
-export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: () => void }>) {
+export default function SignInForm() {
    const t = useTranslations();
-   const { signInForm: form, onSignInSubmit: onSubmit } = useSignIn();
+   const { switchDialog } = useDialogStore();
+   const { signInForm: form, onSignInSubmit: onSubmit, isLoginLoading } = useSignIn();
+   const handleOnClickSignup = () => {
+      switchDialog('signup');
+   };
 
    return (
       <div className="grid grid-cols-1 md:grid-cols-[40%_60%] max-h-[90vh] h-full">
@@ -47,8 +53,8 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
                         {t('forgot-password')}?
                      </Link>
                   </div>
-                  <Button type="submit" className="w-full mb-2">
-                     {t('logIn')}
+                  <Button type="submit" className="w-full mb-2" disabled={isLoginLoading}>
+                     {isLoginLoading ? <Spinner /> : t('logIn')}
                   </Button>
                </form>
             </Form>
@@ -56,7 +62,7 @@ export default function SignInForm({ onSwitchForm }: Readonly<{ onSwitchForm?: (
             {/* <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => toast.error('Failed to login with Google')} /> */}
             <p className="text-sm text-gray-600 mt-4">
                {t('not-have-acc')}{' '}
-               <a onClick={onSwitchForm} className="text-primary font-semibold cursor-pointer">
+               <a onClick={handleOnClickSignup} className="text-primary font-semibold cursor-pointer">
                   {t('signup')}
                </a>
             </p>

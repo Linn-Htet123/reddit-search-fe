@@ -2,14 +2,14 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
 // Define the shape of the state
-type AuthState = {
+type TokenState = {
    accessToken: string | null;
    refreshToken: string | null;
    setTokens: (accessToken: string, refreshToken: string) => void;
    clearTokens: () => void;
-}
+};
 
-const useAuthStore = create<AuthState>()(
+const useTokenStore = create<TokenState>()(
    persist(
       (set) => ({
          // Initial state
@@ -23,14 +23,16 @@ const useAuthStore = create<AuthState>()(
                refreshToken: newRefreshToken,
             }),
 
-         clearTokens: () =>
+         clearTokens: () => {
             set({
                accessToken: null,
                refreshToken: null,
-            }),
+            });
+            useTokenStore.persist.clearStorage();
+         },
       }),
       {
-         name: 'auth-storage', // unique name for localStorage key
+         name: 'token', // unique name for localStorage key
          storage: createJSONStorage(() => localStorage), // use localStorage for persistence
          // Only persist the accessToken and refreshToken
          partialize: (state) => ({
@@ -41,4 +43,4 @@ const useAuthStore = create<AuthState>()(
    )
 );
 
-export default useAuthStore;
+export default useTokenStore;
