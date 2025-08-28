@@ -10,7 +10,7 @@ export default function LearnerSignupForm() {
    const t = useTranslations();
 
    const options = [{ value: 'checkedAgree', label: t('agree-terms') }];
-   const { signupForm: form, onSignupSubmit: onSubmit, isRegisteringLoading } = useLearnerSignup();
+   const { signupForm: form, onSignupSubmit: onSubmit, isRegisterLoading } = useLearnerSignup();
 
    return (
       <Form {...form}>
@@ -30,8 +30,8 @@ export default function LearnerSignupForm() {
                type="password"
             />
             <CheckboxGroupField control={form.control} name="checkedAgree" options={options} />
-            <Button type="submit" className="w-full mb-2" disabled={isRegisteringLoading}>
-               {isRegisteringLoading ? <Spinner /> : t('signup')}
+            <Button type="submit" className="w-full mb-2" disabled={isRegisterLoading}>
+               {isRegisterLoading ? <Spinner /> : t('signup')}
             </Button>
          </form>
       </Form>
