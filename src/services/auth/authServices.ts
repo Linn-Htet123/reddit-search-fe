@@ -1,4 +1,4 @@
-import { AuthUser, Response, TokenResponse } from '@/interfaces/api';
+import { AuthUser, MessageResponse, Response, TokenResponse } from '@/interfaces/api';
 import { useRead, useWrite } from '@/lib/reactQuery';
 import { QUERY_KEYS } from './queryKeys';
 
@@ -24,7 +24,7 @@ export function useEducatorRegister() {
 }
 
 export function useLogout() {
-   return useWrite<Response<{ message: string }>>({
+   return useWrite<Response<MessageResponse>>({
       url: '/auth/logout',
       method: 'POST',
    });
@@ -42,6 +42,20 @@ export function useGetAuthMe(accessToken: string | null) {
 export function useGoogleLogin() {
    return useWrite<Response<TokenResponse>>({
       url: '/auth/google-login',
+      method: 'POST',
+   });
+}
+
+export function useSentVerifyEmail() {
+   return useWrite<Response<MessageResponse>>({
+      url: '/auth/verify-email',
+      method: 'POST',
+   });
+}
+
+export function useConfirmEmail() {
+   return useWrite<Response<MessageResponse>>({
+      url: '/auth/confirm-email',
       method: 'POST',
    });
 }

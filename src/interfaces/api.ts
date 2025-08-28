@@ -16,6 +16,9 @@ export interface TokenResponse {
    refreshToken: string;
 }
 
+export interface MessageResponse {
+   message: string;
+}
 export interface AuthUser {
    id: number;
    username: string;

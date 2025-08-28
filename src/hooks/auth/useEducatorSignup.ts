@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SignupType, SignupValidation } from '@/validations/educator/signup';
-import { useEducatorRegister, useGetAuthMe, useGoogleLogin } from '@/services/auth/authServices';
+import { useEducatorRegister, useGetAuthMe, useGoogleLogin, useSentVerifyEmail } from '@/services/auth/authServices';
 import { useDialogStore } from '@/stores/zustand/dialog.store';
 import { toast } from 'sonner';
 import { AxiosError } from 'axios';
@@ -28,6 +28,7 @@ export const useEducatorSignup = () => {
    });
 
    const { mutate: googleLogin } = useGoogleLogin();
+
    const googleEducatorLogin = (credentialResponse: CredentialResponse) => {
       if (!credentialResponse.credential) {
          console.error('No Google ID token found');
@@ -40,10 +41,11 @@ export const useEducatorSignup = () => {
             onSuccess: (res) => {
                setTokens(res.data.accessToken, res.data.refreshToken);
                toast.success('Logged in successfully with Google');
+               switchDialog('on-boarding');
             },
             onError: (error) => {
                if (error instanceof AxiosError) {
-                  toast.error(error.response?.data.error.message || 'Log in failed with Google. Please try again');
+                  toast.error(error.response?.data.error.message || 'Failed to log in with Google.Please try again');
                }
             },
          }
@@ -51,11 +53,22 @@ export const useEducatorSignup = () => {
    };
 
    const { mutate: register, isPending: isRegisterLoading } = useEducatorRegister();
+   const { mutateAsync: sentVerifyEmail } = useSentVerifyEmail();
+
    const onSignupSubmit = (data: SignupType) => {
       register(data, {
-         onSuccess: (res) => {
-            setTokens(res.data.accessToken, res.data.refreshToken);
-            toast.success('Registration successful.');
+         onSuccess: async (res) => {
+            try {
+               setTokens(res.data.accessToken, res.data.refreshToken);
+               toast.success('Registration successful.');
+               await sentVerifyEmail(null).then(() => {
+                  toast.success('OTP code has been sent');
+                  switchDialog('email-verify');
+               });
+            } catch (err) {
+               console.error(err);
+               toast.error('Something went wrong while completing signup.');
+            }
          },
          onError: (error) => {
             if (error instanceof AxiosError) {

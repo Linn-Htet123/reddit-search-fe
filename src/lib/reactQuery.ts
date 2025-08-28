@@ -1,6 +1,6 @@
-import { useMutation, useQuery, UseQueryOptions, UseMutationOptions, useQueryClient } from "@tanstack/react-query";
-import axiosApi from "@/lib/axios";
-import adminAxios from "@/lib/adminAxios";
+import { useMutation, useQuery, UseQueryOptions, UseMutationOptions, useQueryClient } from '@tanstack/react-query';
+import axiosApi from '@/lib/axios';
+import adminAxios from '@/lib/adminAxios';
 
 type RecordType = Record<string, string | number | boolean | undefined>;
 
@@ -35,7 +35,7 @@ export const useRead = <TData = unknown, TError = unknown>({
    });
 };
 
-type Methods = "POST" | "PUT" | "PATCH" | "DELETE";
+type Methods = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 interface UseWriteParameters<TData, TError> {
    queryKey?: (string | number)[] | (string | number)[][];
@@ -51,7 +51,7 @@ interface UseWriteParameters<TData, TError> {
 export const useWrite = <TData = unknown, TError = unknown>({
    queryKey,
    url,
-   method = "POST",
+   method = 'POST',
    data,
    params,
    options,
@@ -66,23 +66,23 @@ export const useWrite = <TData = unknown, TError = unknown>({
       let response;
 
       switch (method) {
-         case "POST":
+         case 'POST':
             response = await axiosInstance.post(url, variables || data, config);
             break;
-         case "PUT":
+         case 'PUT':
             response = await axiosInstance.put(url, variables || data, config);
             break;
-         case "PATCH":
+         case 'PATCH':
             response = await axiosInstance.patch(url, variables || data, config);
             break;
-         case "DELETE":
+         case 'DELETE':
             response = await axiosInstance.delete(url, {
                data: variables || data,
                ...config,
             });
             break;
          default:
-            throw new Error("Invalid HTTP method");
+            throw new Error('Invalid HTTP method');
       }
       return response.data;
    };

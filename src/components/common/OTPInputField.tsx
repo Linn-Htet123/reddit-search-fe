@@ -6,10 +6,15 @@ interface OTPInputFieldProps<T extends FieldValues> {
    control: Control<T>;
    name: Path<T>;
    label?: string;
-   className?:string;
+   className?: string;
 }
 
-export default function OTPInputField<T extends FieldValues>({ control, name, label,className }: OTPInputFieldProps<T>) {
+export default function OTPInputField<T extends FieldValues>({
+   control,
+   name,
+   label,
+   className,
+}: OTPInputFieldProps<T>) {
    return (
       <FormField
          control={control}
@@ -20,7 +25,7 @@ export default function OTPInputField<T extends FieldValues>({ control, name, la
                <FormControl>
                   <InputOTP maxLength={6} {...field}>
                      <InputOTPGroup>
-                        <InputOTPSlot index={0} />
+                        <InputOTPSlot index={0} autoFocus />
                         <InputOTPSlot index={1} />
                         <InputOTPSlot index={2} />
                         <InputOTPSlot index={3} />

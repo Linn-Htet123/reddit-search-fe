@@ -74,6 +74,7 @@ export default function SignupForm() {
                <GoogleLogin
                   onSuccess={handleGoogleSuccess}
                   onError={() => toast.error('Failed to login with Google')}
+                  text='continue_with'
                />
                <p className="text-sm text-gray-500 mt-3">
                   {t('already-signup')}

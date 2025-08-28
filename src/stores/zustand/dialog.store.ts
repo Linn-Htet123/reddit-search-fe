@@ -8,6 +8,7 @@ interface DialogState {
    component: DialogComponent;
    openDialog: (component: DialogComponent) => void;
    closeDialog: () => void;
+   toggleDialog: () => void;
    switchDialog: (component: DialogComponent) => void;
 }
 
@@ -16,5 +17,10 @@ export const useDialogStore = create<DialogState>((set) => ({
    component: null,
    openDialog: (component) => set({ isOpen: true, component }),
    closeDialog: () => set({ isOpen: false, component: null }),
+   toggleDialog: () =>
+      set((state) =>
+         state.isOpen ? { isOpen: false, component: null } : { isOpen: true, component: state.component }
+      ),
+
    switchDialog: (component) => set({ component, isOpen: true }),
 }));
