@@ -36,7 +36,6 @@ export default function SignInForm() {
                   {t('ask')}
                   <br /> {t('learn')} <br />& {t('grow')}
                </h1>
-               <p className="text-white">Join us to explore a world of learning and opportunities.</p>
             </div>
          </Mask>
          <div className="lg:px-10 xl:px-17 md:px-7 px-5 py-8 md:py-10 overflow-y-auto h-full flex flex-col justify-center">

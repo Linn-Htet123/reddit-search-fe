@@ -16,11 +16,11 @@ import useUserStore from '@/stores/zustand/user.store';
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const { isAuthenticated } = useUserStore();
-   const {logo} = logoStore();
+   const { logo } = logoStore();
    const t = useTranslations();
 
    return (
-      <nav className="bg-background border-b sticky top-0 z-50">
+      <nav className="bg-card border-b sticky top-0 z-50">
          <div className="mx-auto items-center px-4 sm:px-6 lg:px-8">
             {mobileSearchOpen && <MobileSearch setMobileSearchOpen={setMobileSearchOpen} />}
 

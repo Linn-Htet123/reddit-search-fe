@@ -1,10 +1,8 @@
-import { ValueOf } from "@/lib/types";
+import { ValueOf } from '@/lib/types';
 
 export const ROLES = {
-   LEARNER: "learner",
-   EDUCATOR: "educator",
-   ADMIN: "admin",
-   MODERATOR: "moderator",
+   LEARNER: 'learner',
+   EDUCATOR: 'educator',
 } as const;
 
 export type RoleType = ValueOf<typeof ROLES>;
