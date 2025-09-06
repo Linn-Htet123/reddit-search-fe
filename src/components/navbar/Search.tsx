@@ -186,7 +186,7 @@ export default function Search({ placeholder = 'Search...' }: SearchProps) {
                suggestions={suggestions}
                selectedIndex={selectedIndex}
                onSelect={handleSuggestionClick}
-               className='absolute z-10 mt-1 w-full max-w-2xl overflow-y-auto rounded-md border bg-background shadow-sm'
+               className="absolute z-10 mt-1 w-full max-w-2xl overflow-y-auto rounded-md border bg-background shadow-sm"
             />
          )}
       </div>
