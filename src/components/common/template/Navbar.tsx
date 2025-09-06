@@ -29,10 +29,8 @@ export default function Navbar() {
             <div className="flex gap-3 items-center justify-between h-18">
                <div className="flex items-center justify-start">
                   <div className="md:hidden flex items-center">
-                     <Button variant="ghost" size="icon" className="rounded-full">
-                        <Button onClick={toggleSidebar} size="icon" variant="ghost" className="rounded-full">
-                           <MenuIcon />
-                        </Button>
+                     <Button onClick={toggleSidebar} size="icon" variant="ghost" className="rounded-full">
+                        <MenuIcon />
                      </Button>
                   </div>
                   <Link href="/" className="flex-shrink-0">
