@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { logoStore } from '@/stores/logo.store';
@@ -12,12 +11,15 @@ import Actions from '@/components/navbar/Actions';
 import Search from '@/components/navbar/Search';
 import { useTranslations } from 'next-intl';
 import useUserStore from '@/stores/zustand/user.store';
+import { useSidebar } from '@/components/ui/sidebar';
+import { MenuIcon } from 'lucide-react';
 
 export default function Navbar() {
    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
    const { isAuthenticated } = useUserStore();
    const { logo } = logoStore();
    const t = useTranslations();
+   const { toggleSidebar } = useSidebar();
 
    return (
       <nav className="bg-card border-b sticky top-0 z-50">
@@ -27,8 +29,8 @@ export default function Navbar() {
             <div className="flex gap-3 items-center justify-between h-18">
                <div className="flex items-center justify-start">
                   <div className="md:hidden flex items-center">
-                     <Button variant="ghost" size="icon" className="rounded-full">
-                        <Menu className="h-10 w-10" />
+                     <Button onClick={toggleSidebar} size="icon" variant="ghost" className="rounded-full">
+                        <MenuIcon />
                      </Button>
                   </div>
                   <Link href="/" className="flex-shrink-0">
