@@ -3,11 +3,12 @@ import Container from '@/components/common/Container';
 import ProfileAvatar from '@/components/profile/ProfileAvatar';
 import ProfileInfo from '@/components/profile/ProfileInfo';
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
-// import { Ribbon } from '@/components/ui/ribbon';
+import { Card, CardContent } from '@/components/ui/card';
 import { ROLES, RoleType } from '@/constants';
 import { useValidateSlug } from '@/hooks/common/useValidateSlug ';
 import React, { use, useMemo } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ProfileExperienceList } from '@/components/profile/ProfileExperienceList';
 
 interface ProfilePageProps {
    params: Promise<{
@@ -31,7 +32,6 @@ const ProfilePage = ({ params }: ProfilePageProps) => {
    return (
       <Container maxWidth="full" className="my-4">
          <div className="w-full mt-8 relative">
-            {/* <Ribbon className="right-[-37px] top-[1px]">Educator</Ribbon> */}
             <Card className="px-5 py-4">
                <div className="flex w-full gap-6">
                   <div className="flex-shrink-0">
@@ -45,7 +45,6 @@ const ProfilePage = ({ params }: ProfilePageProps) => {
                      </div>
                   </div>
 
-                  {/* Right container: takes full remaining width */}
                   <div className="flex flex-1 justify-between items-start">
                      <div className="flex-1">
                         <ProfileInfo bio="Passionate about early childhood learning. I help Grade 1 students build strong foundations in Burmese, English, and basic math with fun and interactive methods." />
@@ -71,6 +70,79 @@ const ProfilePage = ({ params }: ProfilePageProps) => {
                   </div>
                </div>
             </Card>
+         </div>
+         {/* <div className="w-full grid grid-cols-12 gap-3 mt-4">
+            <div className="col-span-4">
+               <Card>
+                  <CardContent>
+                     <ProfileExperienceList
+                        experiences={[
+                           {
+                              title: 'Senior Web Developer',
+                              description:
+                                 'Led frontend development using React, Vue, and Tailwind. Built reusable components and optimized performance.',
+                              year: '2023 - Present',
+                           },
+                           {
+                              title: 'Full Stack Developer',
+                              description:
+                                 'Developed and maintained applications using Node.js, Laravel, and MongoDB. Implemented REST APIs and authentication flows.',
+                              year: '2021 - 2023',
+                           },
+                           {
+                              title: 'Frontend Developer Intern',
+                              description:
+                                 'Worked on UI enhancements, bug fixes, and responsive layouts. Gained experience with Angular and Bootstrap.',
+                              year: '2020 - 2021',
+                           },
+                        ]}
+                        title="Experiences"
+                     />
+                  </CardContent>
+               </Card>
+            </div>
+         </div> */}
+         <div className="w-full relative mt-4">
+            <Tabs defaultValue="account" className="w-full">
+               <TabsList>
+                  <TabsTrigger value="account">Account</TabsTrigger>
+                  <TabsTrigger value="experiences">Experiences</TabsTrigger>
+               </TabsList>
+               <TabsContent value="account">
+                  <Card>
+                     <CardContent>Hello world</CardContent>
+                  </Card>
+               </TabsContent>
+               <TabsContent value="experiences">
+                  <Card>
+                     <CardContent>
+                        <ProfileExperienceList
+                           experiences={[
+                              {
+                                 title: 'Senior Web Developer',
+                                 description:
+                                    'Led frontend development using React, Vue, and Tailwind. Built reusable components and optimized performance.',
+                                 year: '2023 - Present',
+                              },
+                              {
+                                 title: 'Full Stack Developer',
+                                 description:
+                                    'Developed and maintained applications using Node.js, Laravel, and MongoDB. Implemented REST APIs and authentication flows.',
+                                 year: '2021 - 2023',
+                              },
+                              {
+                                 title: 'Frontend Developer Intern',
+                                 description:
+                                    'Worked on UI enhancements, bug fixes, and responsive layouts. Gained experience with Angular and Bootstrap.',
+                                 year: '2020 - 2021',
+                              },
+                           ]}
+                           title="Experiences"
+                        />
+                     </CardContent>
+                  </Card>
+               </TabsContent>
+            </Tabs>
          </div>
       </Container>
    );
