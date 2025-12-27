@@ -107,7 +107,7 @@ export default function Search({ placeholder = "Find Anything" }: SearchProps) {
 
   return (
     <div ref={containerRef} className="relative w-full max-w-2xl mx-auto">
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
+      <div className="absolute left-2 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
         <RedditBotIcon />
       </div>
 
@@ -128,7 +128,7 @@ export default function Search({ placeholder = "Find Anything" }: SearchProps) {
           selectedSubreddit ? `Search in r/${selectedSubreddit}` : placeholder
         }
         style={{ paddingLeft: `${pillWidth}px` }}
-        className="w-full h-10 pl-4 pr-24 rounded-full text-sm border border-input hover:border-primary focus-visible:border-primary focus-visible:ring-0 transition-all"
+        className="w-full h-10 pr-24 rounded-full text-sm border border-input hover:border-primary focus-visible:border-primary focus-visible:ring-0 transition-all"
       />
 
       <SearchActions hasQuery={!!query} onClear={clearInput} />
