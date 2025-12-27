@@ -26,8 +26,14 @@ export const useURLSearchParams = () => {
     const newPath = `${path ?? pathname}?${newSearchParams.toString()}`;
     router.replace(newPath);
   };
+
+  const clearURLSearchParams = (path: string) => {
+    router.replace(path ?? pathname);
+  };
+
   return {
     getURLSearchParams,
     setURLSearchParams,
+    clearURLSearchParams,
   };
 };

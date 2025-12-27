@@ -3,9 +3,10 @@ import tsParser from "@typescript-eslint/parser";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
+// import jsxA11y from "eslint-plugin-jsx-a11y";
 import prettierConfig from "eslint-config-prettier";
-import pluginQuery from "@tanstack/eslint-plugin-query";
 import globals from "globals";
+import pluginQuery from "@tanstack/eslint-plugin-query";
 
 export default [
   ...pluginQuery.configs["flat/recommended"],
@@ -30,6 +31,7 @@ export default [
           jsx: true,
         },
       },
+
       globals: {
         ...globals.react,
         ...globals.browser,
@@ -38,6 +40,7 @@ export default [
         React: "readonly",
       },
     },
+
     plugins: {
       "@typescript-eslint": tsPlugin,
       react: reactPlugin,

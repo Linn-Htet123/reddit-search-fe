@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { App } from "./app";
 import Navbar from "@/components/common/Navbar";
+import Sidebar from "@/components/common/LeftSidebar";
+import RightSidebar from "@/components/common/RightSidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +32,13 @@ export default function RootLayout({
       >
         <App>
           <Navbar />
-          {children}
+          <div className="min-h-screen bg-background flex justify-evenly w-full">
+            <Sidebar />
+            <main className="flex-1 max-w-3xl w-full py-6 px-4">
+              {children}
+            </main>
+            <RightSidebar />
+          </div>
         </App>
       </body>
     </html>
